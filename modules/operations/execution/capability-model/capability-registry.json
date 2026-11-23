@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "strategy": "open",
+  "componentMappings": [
+    {
+      "yeeComponent": "YeeAppShell",
+      "ruleReferences": [
+        "modules/operations/shell/shell-contract.md",
+        "modules/operations/shell/shell-maintenance.md"
+      ],
+      "runtime": ["PlatformShell"],
+      "support": "semantic-compatible",
+      "scope": "shell-only"
+    },
+    {
+      "yeeComponent": "YeeHeader",
+      "ruleReferences": [
+        "modules/operations/shell/shell-contract.md",
+        "modules/operations/shell/shell-maintenance.md"
+      ],
+      "runtime": ["PlatformShell"],
+      "support": "semantic-compatible",
+      "scope": "shell-only"
+    },
+    {
+      "yeeComponent": "YeeSidebar",
+      "ruleReferences": [
+        "modules/operations/shell/shell-contract.md",
+        "modules/operations/shell/shell-maintenance.md"
+      ],
+      "runtime": ["PlatformShell"],
+      "support": "semantic-compatible",
+      "scope": "shell-only"
+    },
+    {
+      "yeeComponent": "YeeTabs",
+      "ruleReferences": [
+        "modules/operations/shell/shell-contract.md",
+        "modules/operations/shell/shell-maintenance.md"
+      ],
+      "runtime": ["PlatformShell", "Ant Tabs"],
+      "support": "semantic-compatible",
+      "scope": "shell-and-module-tabs"
+    },
+    {
+      "yeeComponent": "YeeGrid",
+      "ruleReferences": [
+        "modules/operations/design-system/director-rules/01-visual-foundations.md",
+        "modules/operations/design-system/director-rules/03-interaction-quality.md",
+        "modules/operations/design-system/page-patterns/list.md",
+        "modules/operations/shell/shell-contract.md"
+      ],
+      "runtime": ["PlatformQueryForm", "PlatformTableToolbar", "PlatformTable"],
+      "support": "standard-query-list",
+      "scope": "query-table-pagination"
+    },
+    {
+      "yeeComponent": "YeePagination",
+      "ruleReferences": [
+        "modules/operations/design-system/page-patterns/list.md",
+        "modules/operations/design-system/director-rules/03-interaction-quality.md",
+        "modules/operations/execution/component-contract.md"
+      ],
+      "runtime": ["PlatformPagination", "native button/select semantics"],
+      "support": "standard-query-list",
+      "scope": "query-table-pagination"
+    },
+    {
+      "yeeComponent": "YeePage",
+      "ruleReferences": [
+        "modules/operations/design-system/director-rules/02-page-composition.md",
+        "modules/operations/design-system/page-patterns/list.md",
+        "modules/operations/design-system/page-patterns/detail.md"
+      ],
+      "runtime": [".platform-page", ".page-stack"],
+      "support": "semantic-compatible",
+      "scope": "page-container"
+    },
+    {
+      "yeeComponent": "YeeDescriptions",
+      "ruleReferences": [
+        "modules/operations/design-system/director-rules/01-visual-foundations.md",
+        "modules/operations/design-system/page-patterns/detail.md",
+        "modules/operations/design-system/page-patterns/module-page.md",
+        "modules/operations/shell/shell-contract.md"
+      ],
+      "runtime": ["PlatformModuleDescriptions", "Ant Descriptions"],
+      "support": "semantic-compatible",
+      "scope": "readonly-detail"
+    },
+    {
+      "yeeComponent": "YeeModal",
+      "ruleReferences": [
+        "modules/operations/design-system/director-rules/03-interaction-quality.md",
+        "modules/operations/design-system/page-patterns/form.md",
+        "modules/operations/shell/shell-contract.md"
+      ],
+      "runtime": ["Ant Modal", "PlatformOverlayFormGrid", "withModalDividers"],
+      "support": "semantic-compatible",
+      "scope": "form-and-confirmation-overlay"
+    },
+    {
+      "yeeComponent": "YeeDrawer",
+      "ruleReferences": [
+        "modules/operations/design-system/director-rules/03-interaction-quality.md",
+        "modules/operations/design-system/page-patterns/detail.md",
+        "modules/operations/shell/shell-contract.md"
+      ],
+      "runtime": ["Ant Drawer", "platform-detail-overlay"],
+      "support": "semantic-compatible",
+      "scope": "detail-overlay"
+    },
+    {
+      "yeeComponent": "YeeFileUpload",
+      "ruleReferences": [
+        "modules/operations/execution/component-contract.md",
+        "modules/operations/design-system/director-rules/03-interaction-quality.md",
+        "modules/operations/design-system/page-patterns/form.md",
+        "modules/operations/shell/shell-contract.md"
+      ],
+      "runtime": ["Upload", "UploadOutlined", "beforeUpload={() => false}"],
+      "support": "semantic-compatible",
+      "scope": "local-preview-only"
+    },
+    {
+      "yeeComponent": "YeeEllipsisText",
+      "ruleReferences": [
+        "modules/operations/design-system/director-rules/01-visual-foundations.md",
+        "modules/operations/design-system/director-rules/03-interaction-quality.md",
+        "modules/operations/design-system/page-patterns/list.md"
+      ],
+      "runtime": ["title", "details/summary", "page-specific cell presentation"],
+      "support": "semantic-guidance",
+      "scope": "long-text-presentation"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "shell.navigation",
+      "status": "example",
+      "components": [
+        "Menu",
+        "Tabs",
+        "Breadcrumb",
+        "Drawer"
+      ],
+      "source": "modules/operations/shell/PlatformShell.tsx"
+    },
+    {
+      "id": "shell.project-switch",
+      "status": "example",
+      "components": [
+        "Drawer",
+        "Menu",
+        "Button",
+        "Divider",
+        "Tooltip"
+      ],
+      "source": "modules/operations/shell/PlatformShell.tsx",
+      "reference": "modules/operations/shell/shell-contract.md"
+    },
+    {
+      "id": "shell.header-tools",
+      "status": "example",
+      "components": [
+        "Button",
+        "Tooltip",
+        "Dropdown",
+        "Input",
+        "Modal",
+        "SearchOutlined",
+        "FullscreenOutlined",
+        "UserOutlined"
+      ],
+      "source": "modules/operations/shell/PlatformShell.tsx",
+      "reference": "modules/operations/shell/shell-contract.md"
+    },
+    {
+      "id": "query.basic",
+      "status": "example",
+      "components": [
+        "Form",
+        "Input",
+        "Button",
+        "Table"
+      ],
+      "source": "assets/frontend-template/src/pages.tsx"
+    },
+    {
+      "id": "query.layout",
+      "status": "example",
+      "components": [
+        "Form",
+        "Input",
+        "Select",
+        "Button",
+        "DownOutlined",
+        "UpOutlined"
+      ],
+      "source": "modules/operations/shell/PlatformQueryForm.tsx",
+      "reference": "modules/operations/design-system/page-patterns/list.md"
+    },
+    {
+      "id": "table.toolbar",
+      "status": "example",
+      "components": [
+        "Table",
+        "Button",
+        "Tooltip",
+        "Dropdown",
+        "Checkbox"
+      ],
+      "source": "modules/operations/shell/PlatformTableToolbar.tsx",
+      "reference": "modules/operations/design-system/page-patterns/list.md"
+    },
+    {
+      "id": "table.column-align",
+      "status": "example",
+      "components": [
+        "Table"
+      ],
+      "source": "modules/operations/shell/PlatformTable.tsx",
+      "reference": "modules/operations/design-system/page-patterns/list.md"
+    },
+    {
+      "id": "table.fixed-operation",
+      "status": "example",
+      "components": [
+        "Table"
+      ],
+      "source": "modules/operations/shell/PlatformTable.tsx",
+      "reference": "modules/operations/design-system/page-patterns/list.md"
+    },
+    {
+      "id": "table.value-display",
+      "status": "example",
+      "components": [
+        "Badge",
+        "Tag"
+      ],
+      "source": "modules/operations/shell/PlatformTableValue.tsx",
+      "reference": "modules/operations/design-system/page-patterns/list.md"
+    },
+    {
+      "id": "table.pagination",
+      "status": "example",
+      "components": [
+        "Table"
+      ],
+      "source": "assets/frontend-template/src/pages.tsx"
+    },
+    {
+      "id": "detail.overlay",
+      "status": "example",
+      "components": [
+        "Drawer",
+        "Descriptions"
+      ],
+      "source": "assets/frontend-template/src/pages.tsx"
+    },
+    {
+      "id": "form.modal-preview",
+      "status": "example",
+      "components": [
+        "Modal",
+        "Form",
+        "Input",
+        "Select",
+        "Switch",
+        "Button",
+        "Alert"
+      ],
+      "source": "assets/frontend-template/src/pages.tsx",
+      "reference": "modules/operations/design-system/page-patterns/form.md"
+    },
+    {
+      "id": "module.tabs",
+      "status": "example",
+      "components": [
+        "Card",
+        "Tabs"
+      ],
+      "source": "modules/operations/shell/PlatformModule.tsx",
+      "reference": "modules/operations/design-system/page-patterns/module-page.md"
+    },
+    {
+      "id": "form.edit",
+      "status": "guidance",
+      "components": [
+        "Form",
+        "Modal",
+        "Drawer"
+      ],
+      "reference": "modules/operations/design-system/page-patterns/form.md"
+    },
+    {
+      "id": "module.details-table",
+      "status": "example",
+      "components": [
+        "Card",
+        "Descriptions",
+        "Table"
+      ],
+      "source": "modules/operations/shell/PlatformModule.tsx",
+      "reference": "modules/operations/design-system/page-patterns/module-page.md"
+    },
+    {
+      "id": "module.form-footer",
+      "status": "example",
+      "components": [
+        "Card",
+        "Form",
+        "Input",
+        "Select",
+        "Switch",
+        "Button",
+        "Space"
+      ],
+      "source": "modules/operations/shell/PlatformModule.tsx",
+      "reference": "modules/operations/design-system/page-patterns/module-page.md"
+    },
+    {
+      "id": "table.batch-export",
+      "status": "example",
+      "components": [
+        "Table",
+        "Dropdown",
+        "Button",
+        "Checkbox",
+        "Blob"
+      ],
+      "source": "modules/operations/runtime/ops-page-spec-runtime.js",
+      "reference": "modules/operations/design-system/page-patterns/list.md"
+    },
+    {
+      "id": "table.batch-actions",
+      "status": "example",
+      "components": ["Table", "Dropdown", "Modal", "Button"],
+      "source": "modules/operations/runtime/ops-page-spec-runtime.js",
+      "reference": "modules/operations/design-system/page-patterns/list.md"
+    },
+    {
+      "id": "table.file-transfer",
+      "status": "example",
+      "components": ["Upload", "Button", "Blob", "Download"],
+      "source": "modules/operations/runtime/ops-page-spec-runtime.js",
+      "reference": "modules/operations/design-system/page-patterns/list.md"
+    },
+    {
+      "id": "table.cell-presentation",
+      "status": "example",
+      "components": ["Badge", "Tag", "Details", "Summary"],
+      "source": "modules/operations/runtime/ops-page-spec-runtime.js",
+      "reference": "modules/operations/design-system/page-patterns/list.md"
+    },
+    {
+      "id": "table.summary",
+      "status": "example",
+      "components": ["Table", "Statistic"],
+      "source": "modules/operations/runtime/ops-page-spec-runtime.js",
+      "reference": "modules/operations/design-system/page-patterns/list.md"
+    },
+    {
+      "id": "import.validation",
+      "status": "guidance",
+      "components": ["Upload", "Alert", "Result"],
+      "reference": "modules/operations/design-system/director-rules/03-interaction-quality.md"
+    },
+    {
+      "id": "form.page",
+      "status": "guidance",
+      "components": ["Form", "Steps", "Button", "Modal"],
+      "reference": "modules/operations/design-system/page-patterns/form.md"
+    },
+    {
+      "id": "result.recovery",
+      "status": "guidance",
+      "components": ["Result", "Alert", "Progress", "Button"],
+      "reference": "modules/operations/design-system/page-patterns/result.md"
+    },
+    {
+      "id": "composition.list-overlays",
+      "status": "guidance",
+      "components": ["Table", "Modal", "Drawer"],
+      "reference": "modules/operations/design-system/director-rules/02-page-composition.md"
+    },
+    {
+      "id": "form.dependencies",
+      "status": "example",
+      "components": [
+        "Form",
+        "Select",
+        "Cascader",
+        "async options"
+      ],
+      "source": "modules/operations/runtime/ops-page-spec-runtime.js",
+      "reference": "modules/operations/design-system/director-rules/03-interaction-quality.md"
+    },
+    {
+      "id": "detail.route-binding",
+      "status": "example",
+      "components": ["PlatformShell", "URLSearchParams", "Descriptions"],
+      "source": "modules/operations/shell/PlatformShell.tsx",
+      "reference": "modules/operations/shell/shell-contract.md"
+    },
+    {
+      "id": "workflow.approval",
+      "status": "guidance",
+      "components": [
+        "Steps",
+        "Timeline",
+        "Form",
+        "Modal"
+      ],
+      "reference": "modules/operations/design-system/director-rules/03-interaction-quality.md"
+    },
+    {
+      "id": "dashboard.analysis",
+      "status": "extension",
+      "components": [
+        "Statistic",
+        "Select",
+        "DatePicker"
+      ],
+      "reference": "modules/operations/design-system/page-patterns/dashboard.md"
+    },
+    {
+      "id": "custom.canvas",
+      "status": "extension",
+      "components": [
+        "Button",
+        "Dropdown",
+        "Drawer"
+      ],
+      "reference": "modules/operations/design-system/director-rules/02-page-composition.md"
+    }
+  ]
+}

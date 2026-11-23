@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "strategy": "composable-semantic-suggestions",
+  "rules": {
+    "fieldPolicy": "preserve-natural-language-fields",
+    "composition": "combine-all-compatible-matches",
+    "override": "explicit-user-presentation-wins",
+    "selection": "prefer-compatible-recipes-before-custom-mode"
+  },
+  "recipes": [
+    {
+      "id": "management-list",
+      "label": "管理列表",
+      "families": ["list"],
+      "modes": ["ops-page-spec", "react"],
+      "match": { "mode": "family-or-semantic", "signals": ["查询", "列表", "管理", "筛选", "搜索", "条件", "表格", "table值", "表格字段", "列", "记录"] },
+      "capabilities": ["query", "table", "pagination"],
+      "presentation": "plain",
+      "defaults": {
+        "queryColumns": 3,
+        "tableToolbar": true,
+        "pagination": true
+      },
+      "execution": {
+        "executor": "management-list",
+        "generator": "generateManagementList",
+        "slots": ["query.fields", "table.columns", "table.rowKey", "table.rows", "table.pagination", "table.actions"]
+      },
+      "customization": "查询字段、表格列、格式、操作和数据均从当前自然语言需求推断，可自由增删。"
+    },
+    {
+      "id": "form-modal",
+      "label": "表单弹窗",
+      "families": ["list", "form", "custom"],
+      "modes": ["ops-page-spec", "react"],
+      "match": { "mode": "semantic", "signals": ["新增", "新建", "创建", "编辑", "录入", "表单", "弹窗", "modal"] },
+      "capabilities": ["form.modal"],
+      "presentation": "modal",
+      "execution": {
+        "executor": "form-modal",
+        "generator": "generateFormModal",
+        "slots": ["table.create.label", "table.create.presentation", "table.create.form.title", "table.create.form.fields"]
+      },
+      "customization": "仅适用于明确新增或编辑业务数据、表单字段或弹窗提交的任务；“新增一个页面 / Change / 列表”不命中该配方。字段和校验从需求生成，不设字段白名单。"
+    },
+    {
+      "id": "detail-drawer",
+      "label": "详情抽屉",
+      "families": ["list", "detail", "custom"],
+      "modes": ["ops-page-spec", "react"],
+      "match": { "mode": "semantic", "signals": ["详情", "查看", "明细", "抽屉", "drawer"] },
+      "capabilities": ["detail.overlay"],
+      "presentation": "drawer",
+      "execution": {
+        "executor": "detail-drawer",
+        "generator": "generateDetailDrawer",
+        "slots": ["table.detail.title", "table.detail.width", "table.detail.groups", "table.detail.groups[].fields"]
+      },
+      "customization": "适用于从列表保留上下文查看详情；分组和字段从需求生成。"
+    },
+    {
+      "id": "edit-drawer",
+      "label": "编辑抽屉",
+      "families": ["list", "custom"],
+      "modes": ["react"],
+      "match": { "mode": "semantic", "signals": ["修改配置", "编辑配置", "修改信息", "编辑信息", "编辑 Drawer", "编辑抽屉", "修改 Drawer", "修改抽屉", "行操作编辑"] },
+      "capabilities": ["form.edit", "detail.overlay", "form.validation", "action.update"],
+      "presentation": "edit-drawer",
+      "customization": "适用于列表行操作打开编辑 Drawer；保留当前记录的只读上下文，支持字段校验、保存状态、失败恢复和保存后同步列表。"
+    },
+    {
+      "id": "workspace-tab",
+      "label": "业务标签页",
+      "families": ["list", "form", "detail", "custom"],
+      "modes": ["react"],
+      "match": { "mode": "semantic", "signals": ["新标签页", "独立页", "新页面", "工作区", "页签", "独立地址"] },
+      "capabilities": ["page.tab", "module.page"],
+      "presentation": "workspace-tab",
+      "customization": "适用于新增、编辑或详情需要独立工作区时；可按任务选择单模块或多模块。"
+    },
+    {
+      "id": "row-action-confirm",
+      "label": "行操作确认",
+      "families": ["list"],
+      "modes": ["ops-page-spec", "react"],
+      "match": { "mode": "semantic", "signals": ["禁用", "启用", "删除", "下线", "作废", "二次确认", "确认操作"] },
+      "capabilities": ["action.confirm"],
+      "presentation": "modal-confirm",
+      "execution": {
+        "executor": "row-action-confirm",
+        "generator": "generateRowActionConfirm",
+        "slots": ["table.rowActions[].key", "table.rowActions[].label", "table.rowActions[].confirm", "table.rowActions[].patch"]
+      },
+      "customization": "适用于禁用、启用、删除、下线等需要决策的行操作；确认内容按对象和影响生成，并通过 withModalDividers 使用 warning 图标、分割线和右下角操作的统一 Modal 提示形态。"
+    },
+    {
+      "id": "batch-tools",
+      "label": "批量工具",
+      "families": ["list", "custom"],
+      "modes": ["ops-page-spec", "react"],
+      "match": { "mode": "semantic", "signals": ["批量", "批处理", "批量操作", "导出", "勾选", "选中项"] },
+      "capabilities": ["table.selection", "table.batch-actions", "table.export"],
+      "presentation": "toolbar",
+      "execution": {
+        "executor": "batch-tools",
+        "generator": "generateBatchTools",
+        "slots": ["table.selection", "table.batchActions", "table.export"]
+      },
+      "customization": "适用于导出、批量启用、批量禁用等列表工具；作用范围和数据口径按需求生成。"
+    },
+    {
+      "id": "file-transfer",
+      "label": "文件导入导出",
+      "families": ["list", "result", "custom"],
+      "modes": ["ops-page-spec", "react"],
+      "match": { "mode": "semantic", "signals": ["文件上传", "上传文件", "导入模板", "模板下载", "结果下载", "文件导出"] },
+      "capabilities": ["table.file-transfer", "table.export"],
+      "presentation": "toolbar",
+      "execution": {
+        "executor": "file-transfer",
+        "generator": "generateFileTransfer",
+        "slots": ["table.upload", "table.downloads.template", "table.downloads.result", "table.export"]
+      },
+      "customization": "文件动作按需求选择本地演示下载或 React 接口接入，明确文件格式、作用范围和失败恢复。"
+    },
+    {
+      "id": "async-options",
+      "label": "异步选项",
+      "families": ["list", "form", "custom"],
+      "modes": ["ops-page-spec", "react"],
+      "match": { "mode": "semantic", "signals": ["异步字典", "异步选项", "远程选项", "联动选项"] },
+      "capabilities": ["form.async-options"],
+      "presentation": "query",
+      "execution": {
+        "executor": "async-options",
+        "generator": "generateAsyncOptions",
+        "slots": ["query.fields[].control", "query.fields[].options"]
+      },
+      "customization": "选项源、加载、空态、错误和重试由需求决定；真实远程依赖使用 React。"
+    },
+    {
+      "id": "risk-analysis",
+      "label": "风险分析",
+      "families": ["dashboard", "detail", "custom"],
+      "modes": ["react"],
+      "match": { "mode": "semantic", "signals": ["风险分析", "风险看板", "指标分析", "风险趋势"] },
+      "capabilities": ["dashboard.analysis", "module.tabs", "module.composition"],
+      "presentation": "multi-module",
+      "customization": "风险指标、趋势、分布和关联明细按业务口径组合，不把图表强行收敛为列表规格。"
+    },
+    {
+      "id": "multi-module-workspace",
+      "label": "多模块工作区",
+      "families": ["list", "form", "detail", "custom"],
+      "modes": ["react"],
+      "match": { "mode": "semantic", "signals": ["多模块", "模块", "模块组合", "信息分组", "关联信息", "工作区"] },
+      "capabilities": ["module.page", "module.composition"],
+      "presentation": "multi-module",
+      "customization": "适用于需要独立信息模块、关联表格或分组表单的工作区；模块数量和字段关系按需求决定。"
+    },
+    {
+      "id": "detail-tabs-related-data",
+      "label": "详情 Tabs + 关联记录",
+      "families": ["list", "detail", "custom"],
+      "modes": ["react"],
+      "match": { "mode": "semantic", "signals": ["Tabs", "标签页", "账户记录", "关联商户", "处理记录", "沟通记录", "操作记录", "关联订单", "关联列表", "关联数据", "关联记录"] },
+      "capabilities": ["detail.overlay", "module.tabs", "module.details-table"],
+      "presentation": "detail-tabs",
+      "customization": "适用于详情包含分类 Tabs、关联记录或嵌套列表的场景；详情载体可按上下文使用 Drawer 或独立工作区页。"
+    },
+    {
+      "id": "list-summary",
+      "label": "列表汇总统计",
+      "families": ["list"],
+      "modes": ["ops-page-spec", "react"],
+      "match": { "mode": "semantic", "signals": ["总金额", "总数", "合计", "汇总", "统计当前筛选结果", "数量汇总"] },
+      "capabilities": ["table.summary"],
+      "presentation": "toolbar-summary",
+      "execution": {
+        "executor": "list-summary",
+        "generator": "generateListSummary",
+        "slots": ["table.statistics[].key", "table.statistics[].label", "table.statistics[].aggregate", "table.statistics[].format"]
+      },
+      "customization": "统计口径跟随当前筛选结果；指标名称、聚合字段、单位和精度从需求生成。"
+    },
+    {
+      "id": "file-import-task",
+      "label": "文件导入任务",
+      "families": ["list", "result", "custom"],
+      "modes": ["react"],
+      "match": { "mode": "semantic", "signals": ["解析", "校验失败", "导入结果", "导入任务", "导入进度", "重试导入"] },
+      "capabilities": ["table.file-transfer", "import.validation", "result.recovery"],
+      "presentation": "import-task",
+      "customization": "覆盖选择文件、解析校验、失败明细、结果下载和重试；真实上传、解析服务和权限由宿主接入。"
+    },
+    {
+      "id": "standalone-form-page",
+      "label": "独立表单页",
+      "families": ["form", "custom"],
+      "modes": ["react"],
+      "match": { "mode": "semantic", "signals": ["独立表单", "步骤表单", "保存草稿", "离开确认", "表单页面", "表单页"] },
+      "capabilities": ["form.page", "form", "validation", "submit.states"],
+      "presentation": "single-module",
+      "customization": "适用于独立新增、编辑或步骤表单；默认使用 PlatformFormModule 的既有模块样式、三列表单网格、表单校验、提交状态和底部操作栏，字段提示遵循请输入/请选择统一规则。"
+    },
+    {
+      "id": "result-recovery",
+      "label": "结果与恢复页",
+      "families": ["result", "custom"],
+      "modes": ["react"],
+      "match": { "mode": "semantic", "signals": ["处理结果", "结果页", "成功页", "失败页", "失败明细", "任务状态", "恢复页面"] },
+      "capabilities": ["result.recovery"],
+      "presentation": "result",
+      "customization": "区分处理中、成功、失败和取消；保留来源路径、失败说明、任务标识和可恢复重试。"
+    },
+    {
+      "id": "list-create-detail",
+      "label": "查询 + 弹窗 + 抽屉",
+      "families": ["list"],
+      "modes": ["ops-page-spec", "react"],
+      "match": { "mode": "combination", "requires": ["management-list", "form-modal", "detail-drawer"] },
+      "capabilities": ["composition.list-overlays"],
+      "presentation": "list-with-overlays",
+      "customization": "将查询列表、列表内新增/编辑弹窗和上下文详情抽屉作为一个可组合页面形态；用户明确指定独立页时由载体偏好覆盖。"
+    },
+    {
+      "id": "list-edit-drawer",
+      "label": "查询 + 编辑抽屉",
+      "families": ["list"],
+      "modes": ["react"],
+      "match": { "mode": "combination", "requires": ["management-list", "edit-drawer"] },
+      "capabilities": ["composition.list-edit"],
+      "presentation": "list-with-edit-drawer",
+      "customization": "将查询列表、行操作和编辑 Drawer 组合为一个页面形态；字段、校验和保存后的列表同步按业务需求生成。"
+    }
+  ]
+}

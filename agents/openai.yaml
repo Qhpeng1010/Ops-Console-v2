@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ops Console v2 页面生成"
+  short_description: "按自然语言生成遵循 Ops Console v2 规则的本地 HTML 运营后台预览"
+  default_prompt: "使用 $ops-console-v2 根据我的自然语言需求生成可直接打开的运营后台 HTML，遵循 Ops Console v2 视觉与交互规则。"

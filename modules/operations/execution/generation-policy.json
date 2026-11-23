@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": "2026.09.22.6",
+  "system": "operations",
+  "strategyVersion": 1,
+  "knowledgeLoading": {
+    "mode": "progressive",
+    "always": [
+      "modules/operations/execution/context-packs/core.md",
+      "modules/operations/DOMAIN.md",
+      "modules/operations/platform.config.json",
+      "modules/operations/design-system/director-rules/01-visual-foundations.md",
+      "modules/operations/execution/component-contract.md",
+      "modules/operations/execution/capability-model/capability-registry.json",
+      "references/yee-boss-rules.md",
+      "references/yee-boss-components.md",
+      "modules/operations/execution/recipes/recipe-registry.json",
+      "modules/operations/execution/recipes/recipes.md"
+    ],
+    "familyBeforeImplementation": true,
+    "onDemandOnly": true,
+    "doNotReadUnmatchedFamilies": true
+  },
+  "directorRules": {
+    "visual": "modules/operations/design-system/director-rules/01-visual-foundations.md",
+    "composition": "modules/operations/design-system/director-rules/02-page-composition.md",
+    "interaction": "modules/operations/design-system/director-rules/03-interaction-quality.md"
+  },
+  "routing": {
+    "resolver": "scripts/lib/ops-page-routing.mjs",
+    "defaultFamily": "list",
+    "unknownIntent": "custom",
+    "secondaryCapabilitiesFromRequest": true,
+    "recipePriority": "match-and-compose-before-mode-selection",
+    "recipeFallback": "react-or-custom-only-when-no-compatible-recipe-or-explicitly-required",
+    "unknownCapabilities": "route-to-react-or-custom-and-record-in-extensions"
+  },
+  "modes": {
+    "ops-page-spec": {
+      "purpose": "常见查询列表、表格、新增 Modal 和详情 Drawer",
+      "families": ["list"],
+      "runtime": "modules/operations/runtime/ops-page-spec-runtime.js",
+      "vendor": "modules/operations/runtime/vendor/",
+      "sharedFramework": "modules/operations/shell/",
+      "runtimeIntegrity": "source-and-asset-sha256",
+      "resources": [
+        "modules/operations/execution/context-packs/ops-page-spec.md",
+        "modules/operations/execution/page-spec.schema.json"
+      ],
+      "review": ["modules/operations/execution/context-packs/ops-page-spec.md"]
+    },
+    "react": {
+      "purpose": "复杂或自定义后台能力",
+      "families": ["list", "form", "detail", "dashboard", "result", "custom"],
+      "resources": [
+        "modules/operations/frontend.md",
+        "modules/operations/execution/page-contract.md",
+        "modules/operations/shell/shell-contract.md"
+      ],
+      "review": [
+        "modules/operations/design-system/director-rules/03-interaction-quality.md",
+        "modules/operations/execution/page-contract.md"
+      ]
+    }
+  },
+  "families": {
+    "list": {
+      "pagePattern": "modules/operations/design-system/page-patterns/list.md",
+      "contextPack": "modules/operations/execution/context-packs/list.md",
+      "capabilities": [
+        "query",
+        "table",
+        "pagination"
+      ]
+    },
+    "form": {
+      "pagePattern": "modules/operations/design-system/page-patterns/form.md",
+      "contextPack": "modules/operations/execution/context-packs/form.md",
+      "capabilities": [
+        "form",
+        "validation",
+        "submit.states"
+      ]
+    },
+    "detail": {
+      "pagePattern": "modules/operations/design-system/page-patterns/detail.md",
+      "contextPack": "modules/operations/execution/context-packs/detail.md",
+      "capabilities": [
+        "detail",
+        "detail.overlay"
+      ]
+    },
+    "dashboard": {
+      "pagePattern": "modules/operations/design-system/page-patterns/dashboard.md",
+      "contextPack": "modules/operations/execution/context-packs/dashboard.md",
+      "capabilities": [
+        "dashboard",
+        "metrics"
+      ]
+    },
+    "result": {
+      "pagePattern": "modules/operations/design-system/page-patterns/result.md",
+      "contextPack": "modules/operations/execution/context-packs/result.md",
+      "capabilities": [
+        "result",
+        "recovery"
+      ]
+    },
+    "custom": {
+      "pagePattern": "modules/operations/design-system/director-rules/02-page-composition.md",
+      "contextPack": "modules/operations/execution/context-packs/custom.md",
+      "capabilities": [
+        "custom",
+        "composition"
+      ]
+    }
+  },
+  "onDemand": {
+    "modulePage": "modules/operations/design-system/page-patterns/module-page.md",
+    "shell": "modules/operations/shell/shell-contract.md",
+    "contract": "modules/operations/execution/page-contract.md",
+    "capabilities": "modules/operations/execution/capability-model/capability-model.md",
+    "registry": "modules/operations/execution/capability-model/capability-registry.json",
+    "componentContract": "modules/operations/execution/component-contract.md",
+    "compositionRules": "modules/operations/design-system/director-rules/02-page-composition.md",
+    "interactionRules": "modules/operations/design-system/director-rules/03-interaction-quality.md",
+    "detailContext": "modules/operations/execution/context-packs/detail.md",
+    "detailPagePattern": "modules/operations/design-system/page-patterns/detail.md",
+    "formContext": "modules/operations/execution/context-packs/form.md",
+    "formPagePattern": "modules/operations/design-system/page-patterns/form.md"
+  },
+  "validation": {
+    "defaultMode": "page-light",
+    "defaultScope": "validate-spec-and-build-preview",
+    "manualAcceptance": "visual-and-interaction-review-after-delivery",
+    "required": [
+      "node scripts/validate-page-spec.mjs changes/{change-id}/page-spec.json",
+      "node scripts/build-preview.mjs"
+    ],
+    "opsPageSpecRequired": [
+      "node scripts/validate-ops-page-spec.mjs changes/{change-id}/page-spec.json",
+      "node scripts/build-ops-page-spec.mjs --spec changes/{change-id}/page-spec.json"
+    ],
+    "maintenance": {
+      "trigger": "共享规则、公共 Runtime、平台配置、依赖或生成器变更后运行",
+      "commands": [
+        "node scripts/check-skill.mjs",
+        "node --test scripts/test-generation.mjs scripts/test-spec-runtime.mjs"
+      ]
+    },
+    "browser": "manual-after-delivery"
+  },
+  "performance": {
+    "standardOpsPageSpecTargetSeconds": 10,
+    "scope": "clear list requests using the local ops-page-spec runtime",
+    "exclude": [
+      "browser acceptance",
+      "vendor rebuild",
+      "dependency installation",
+      "complex React authoring"
+    ],
+    "rerun": "only after failure or input change"
+  },
+  "reuse": {
+    "existingChange": "same-artifact-edit-only",
+    "shell": "copy-and-sync-from-skill-source-before-react-preview",
+    "dependencies": "lockfile-and-environment-keyed-skill-cache",
+    "browser": "never-start-automatically",
+    "newRequest": "new-change-directory"
+  }
+}

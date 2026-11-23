@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "versions": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "antd": "6.6.4",
+    "@ant-design/icons": "6.3.4"
+  },
+  "sharedInputs": [
+    "modules/operations/shell/PlatformModule.tsx",
+    "modules/operations/shell/PlatformProvider.tsx",
+    "modules/operations/shell/PlatformQueryForm.tsx",
+    "modules/operations/shell/PlatformShell.tsx",
+    "modules/operations/shell/PlatformTable.tsx",
+    "modules/operations/shell/PlatformTableToolbar.tsx",
+    "modules/operations/shell/modalDividers.tsx",
+    "modules/operations/shell/shell.css"
+  ],
+  "sources": {
+    "assets/frontend-template/package.json": "ed6033f263251d4dd94e8fe7ebccaef8a7c481ed599026b9e11916884b668863",
+    "assets/frontend-template/pnpm-lock.yaml": "ced57b47b547bd2747bb91a8279a169a70be6e451d2cd62a419018db281bec4f",
+    "modules/operations/runtime/platform-entry.ts": "1a0131d1c5a3a16d3976eb4740505f1c3c11aacf6db083a79cb76945057af0cf",
+    "modules/operations/shell/PlatformModule.tsx": "b5d1335f5bd73150016f4b4d395a88ab6fb7f27e05ebe201219aeaddb4d23838",
+    "modules/operations/shell/PlatformProvider.tsx": "c09c6b57ca44716c39500e26f6d551600bd4d3ea11fdc0258c08a80264247f94",
+    "modules/operations/shell/PlatformQueryForm.tsx": "4ca917309cc7660f9bb98510a5d4a1da381c4e539ac9681f7bfff51ec6125bc8",
+    "modules/operations/shell/PlatformShell.tsx": "575f1b17b71a0d697ee2ccb472f4dca3ebe79c812296f0c8439c4568e3cacd68",
+    "modules/operations/shell/PlatformTable.tsx": "29ed6b18ebf32f670b82f9dcc45c1fe9c59e048ce254fea730c7e88a428d7dd4",
+    "modules/operations/shell/PlatformTableToolbar.tsx": "aa2ffdd44b02a5a0e92d9c787735b75bbe76609d9201e632384e5695b44f8bf9",
+    "modules/operations/shell/PlatformTableValue.tsx": "401b419efbdb380d29cb1491afccfb8bdc5122fe3c664019cae3eddae5cc2cea",
+    "modules/operations/shell/YeeBossUI.tsx": "54006d391bd36125252a33bb3fb0217582b5955c3553dfc7487666fc112469a4",
+    "modules/operations/shell/logo.svg": "33e3bf83b290d6b4a012837cfe96ab2db36d71c72736d44499ca6b43720d6c4d",
+    "modules/operations/shell/modalDividers.tsx": "a345f521f56f4788343aff5e37093e64cc129ae391213491696d6e18797cf0cb",
+    "modules/operations/shell/shell.css": "d1000f7ad45de05b2ac5c028fd0d74be81468b626d1d459baf80afcad2623907",
+    "scripts/build-spec-runtime.mjs": "967955ad27108999d3fc447e4fb8bd35194d86915a6d723b5cec1095a3e12b3c"
+  },
+  "assets": {
+    "ops-platform.js": "ad2f5c585954428ef164bf96a557b3c41dd7d5b70afa82bf96b54e05f19d4988",
+    "ops-platform.css": "7dc93dc131e37ccc2be74115c9b0a4f0a77ab9a46d64ee67840cd93bcfbb7499"
+  }
+}
