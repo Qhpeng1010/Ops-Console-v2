@@ -31,9 +31,9 @@ test('spec uses actual shared Provider/Shell and public query/table/detail compo
   const spec = {
     metadata: { title: '测试订单' }, shell: { projectKey: 'platform-settings', pageKey: 'orders', group: '交易管理' },
     list: { query: { fields: [{ key: 'orderNo', label: '订单编号', control: 'input' }, { key: 'status', label: '状态', control: 'select', options: ['启用', '停用'] }] }, table: {
-      rowKey: 'orderNo', title: '订单列表', columns: [{ key: 'orderNo', title: '订单编号' }, { key: 'amount', title: '订单金额', format: 'amount', unit: '元' }],
+      rowKey: 'orderNo', title: '订单列表', actionWidth: 130, columns: [{ key: 'orderNo', title: '订单编号' }, { key: 'amount', title: '订单金额', format: 'amount', unit: '元' }, { key: 'category', title: '订单类型', format: 'category' }],
       statistics: [{ key: 'amount', label: '总金额', aggregate: 'sum', format: 'amount', unit: '元', precision: 2 }],
-      rows: [{ orderNo: 'O1', amount: 12, status: '启用' }, { orderNo: 'O2', amount: 30, status: '启用' }],
+      rows: [{ orderNo: 'O1', amount: 12, category: '普通', status: '启用' }, { orderNo: 'O2', amount: 30, category: '加急', status: '启用' }],
       create: { label: '新增', defaults: { amount: 10 }, form: { title: '新增订单', fields: [{ key: 'amount', label: '金额', control: 'number' }] } },
       detail: { title: '订单详情', groups: [{ key: 'basic', title: '订单信息', fields: [{ key: 'orderNo', label: '订单编号' }] }] },
       rowActions: [{ key: 'disable', label: '禁用', visibleWhen: { field: 'status', value: '启用' }, patch: { status: '禁用' },
@@ -83,6 +83,9 @@ test('spec uses actual shared Provider/Shell and public query/table/detail compo
   assert.equal(region.props.children[1].type, actual.PlatformTable);
   assert.equal(region.props.children[1].props.columns[1].title, '订单金额(元)');
   assert.equal(region.props.children[1].props.dataSource.length, 2);
+  assert.equal(region.props.children[1].props.columns.find(column => column.key === 'category').render('普通', spec.list.table.rows[0]), '普通');
+  assert.equal(region.props.children[1].props.columns.at(-1).align, 'center');
+  assert.equal(region.props.children[1].props.columns.at(-1).width, 130);
   const actions = region.props.children[1].props.columns.at(-1).render(undefined, spec.list.table.rows[0]);
   assert.equal(actions.props.children.length, 2);
   assert.equal(actions.props.children.some(child => child?.type === actual.Dropdown), false);
@@ -103,7 +106,7 @@ test('spec uses actual shared Provider/Shell and public query/table/detail compo
   const drawer = detail.type({ record: spec.list.table.rows[0], onClose() {} });
   assert.equal(drawer.type, actual.Drawer);
   assert.equal(drawer.props.closable.placement, 'end');
-  assert.equal(drawer.props.children.props.className, 'page-stack');
+  assert.equal(drawer.props.children.props.className, 'page-stack platform-detail-stack');
   assert.equal(drawer.props.children.props.children[0].props.className, 'platform-detail-section');
   assert.equal(drawer.props.children.props.children[0].props.children[1].type, actual.PlatformModuleDescriptions);
   const createForm = createModal.props.children;
@@ -112,6 +115,14 @@ test('spec uses actual shared Provider/Shell and public query/table/detail compo
   region = render()[2];
   assert.equal(region.props.children[1].props.dataSource.length, 3);
   assert.equal(region.props.children[1].props.dataSource[0].amount, 50); // entered value wins over defaults
+  const originalRowActions = spec.list.table.rowActions;
+  spec.list.table.rowActions = [];
+  query.props.onFinish({});
+  region = render()[2];
+  assert.equal(region.props.children[1].props.columns.at(-1).width, 114); // one visible action is 16px narrower than the two-action baseline
+  spec.list.table.rowActions = originalRowActions;
+  query.props.onFinish({});
+  region = render()[2];
 
   spec.list.table.rowActions.push(
     { key: 'edit', label: '编辑', visibleWhen: { field: 'status', value: '禁用' }, patch: { edited: true } },
@@ -121,6 +132,7 @@ test('spec uses actual shared Provider/Shell and public query/table/detail compo
   query.props.onFinish({});
   region = render()[2];
   const actionColumn = region.props.children[1].props.columns.at(-1);
+  assert.equal(actionColumn.align, 'center');
   const enabledActions = actionColumn.render(undefined, spec.list.table.rows[1]);
   assert.equal(enabledActions.props.children.length, 2); // conditional actions are counted per row
   assert.equal(enabledActions.props.children.some(child => child?.type === actual.Dropdown), false);
@@ -145,7 +157,7 @@ test('spec uses actual shared Provider/Shell and public query/table/detail compo
   spec.list.table.rowActions.push({ key: 'export', label: '导出', visibleWhen: { field: 'status', value: '禁用' }, patch: { exported: true } });
   region = render()[2];
   const expandedColumn = region.props.children[1].props.columns.at(-1);
-  assert.equal(expandedColumn.width, 240);
+  assert.equal(expandedColumn.width, 130); // explicit actionWidth is preserved for expanded actions
   const expandedActions = expandedColumn.render(undefined, disabledRow);
   assert.equal(expandedActions.props.className, 'ops-spec-row-actions-expanded');
   assert.deepEqual(Array.from(expandedActions.props.children, line =>

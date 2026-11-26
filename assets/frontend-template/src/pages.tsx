@@ -51,7 +51,7 @@ function MerchantQuery() {
   useEffect(() => { void search({}); return () => request.current?.abort(); }, []);
   const status = (value: Merchant['status']) => <PlatformTableValue kind="status" display="status"
     status={value === 'active' ? 'success' : 'processing'} label={value === 'active' ? '正常' : '待审核'} />;
-  const category = (value: Merchant['category']) => <PlatformTableValue kind="category" display="tag"
+  const category = (value: Merchant['category']) => <PlatformTableValue kind="category" display="text"
     label={value === 'enterprise' ? '企业商户' : '个人商户'} />;
   const columns: TableColumnsType<Merchant> = [
     { key: 'id', title: '商户编号', dataIndex: 'id', width: 160 },
@@ -60,7 +60,7 @@ function MerchantQuery() {
     { key: 'status', title: '商户状态', dataIndex: 'status', width: 140, render: status },
     { key: 'category', title: '商户类型', dataIndex: 'category', width: 140, render: category },
     { key: 'registeredAt', title: '注册日期', dataIndex: 'registeredAt', width: 160 },
-    { title: '操作', key: 'action', width: 100, align: 'left', render: (_, record) => <Button type="link" className="table-action-link" onClick={() => setSelected(record)}>查看</Button> },
+    { title: '操作', key: 'action', width: 100, align: 'center', render: (_, record) => <Button type="link" className="table-action-link" onClick={() => setSelected(record)}>查看</Button> },
   ];
   const visibleColumns = useMemo(() => columns.filter(column => visibleColumnKeys.includes(String(column.key))), [columns, visibleColumnKeys]);
   const columnOptions = [

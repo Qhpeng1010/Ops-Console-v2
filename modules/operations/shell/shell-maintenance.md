@@ -24,7 +24,7 @@
 
 模块页的可用最小高度按动态视口减去顶栏和页签栏计算；single-module 的一个直接子 PlatformModule 填满四周灰边以内的空间，长内容继续自然增高；multi-module 的模块不拉伸，随内容自适应。外侧灰边取 layout.newTabPadding（默认 12px），模块间距取 layout.newTabModuleGap（默认 12px），浅色背景取 layout.newTabBackground，深色背景切换为主题的 `colorBgLayout`，不能把浅色背景硬编码到深色模式。无页签栏时不扣除页签高度；隐藏页仍遵循 hidden。组件标题使用主题色竖条和可选 description，副描述不自动生成。
 
-查询列表使用 [PlatformQueryForm](./PlatformQueryForm.tsx)（或等价的 Ant Form + CSS Grid）：默认三列，仅允许三列或四列；默认不显示展开 / 收起，只有需求明确要求折叠筛选时才传 `collapsible`。每个查询区域的 Form.Item 标签区按最长可见标签统一宽度，标签右对齐，标签与控件间距固定为 8px，控件左边缘保持对齐；响应式列数或明确启用的展开状态变化时重新计算。查询区内距保持 16px，列间距保持 24px，行间距保持 `layout.elementGap`（默认 16px），对齐规则不能额外扩大字段间距。`actions` 容器始终占据最后一列并右对齐，条件不足一整行时与最后一项条件共行，条件填满时自动落到下一行最右侧。窄屏退化为单列。普通查询列表区域的工具栏由业务页面按需组合 `PlatformTableToolbar`；默认显示标题和列设置，刷新、密度默认隐藏，需求明确要求时才传 `showRefresh` / `showDensity` 为 true。普通列表必须传入 `columnOptions`、`visibleColumnKeys` 和 `onVisibleColumnKeysChange`，确保列设置有真实交互；需要刷新时再为 `onRefresh` 接入真实刷新行为。系统副操作为 32px 白底、使用表单控件同源 `--ops-control-border` 的边框、4px 圆角按钮，图标约 16px，按钮间距 7px；浅色和深色主题都跟随平台表单边框 token。业务操作组与系统副操作组之间保留 8px。业务主操作通过 `primaryAction` 使用 Ant `Button type="primary"`，辅助操作通过 `secondaryActions` 使用普通 Ant Button，不使用 link / text 按钮；业务按钮间距为 `layout.buttonGap`（8px）。隐藏标题或设置项时业务操作仍右对齐。`extra` 兼容自定义内容，并排在主操作之前。状态 / 种类单元格复用 [PlatformTableValue](./PlatformTableValue.tsx) 的默认 Badge / Tag 语义，种类型默认无颜色，明确需要彩色标识时传色值，并可按字段切换为文字。
+查询列表使用 [PlatformQueryForm](./PlatformQueryForm.tsx)（或等价的 Ant Form + CSS Grid）：默认三列，仅允许三列或四列；默认不显示展开 / 收起，只有需求明确要求折叠筛选时才传 `collapsible`。每个查询区域的 Form.Item 标签区按最长可见标签统一宽度，标签右对齐，标签与控件间距固定为 8px，控件左边缘保持对齐；响应式列数或明确启用的展开状态变化时重新计算。查询区内距保持 16px，列间距保持 24px，行间距保持 `layout.elementGap`（默认 16px），对齐规则不能额外扩大字段间距。`actions` 容器始终占据最后一列并右对齐，条件不足一整行时与最后一项条件共行，条件填满时自动落到下一行最右侧。窄屏退化为单列。普通查询列表区域的工具栏由业务页面按需组合 `PlatformTableToolbar`；默认显示标题和列设置，刷新、密度默认隐藏，需求明确要求时才传 `showRefresh` / `showDensity` 为 true。普通列表必须传入 `columnOptions`、`visibleColumnKeys` 和 `onVisibleColumnKeysChange`，确保列设置有真实交互；需要刷新时再为 `onRefresh` 接入真实刷新行为。系统副操作为 32px 白底、使用表单控件同源 `--ops-control-border` 的边框、4px 圆角按钮，图标约 16px，按钮间距 7px；浅色和深色主题都跟随平台表单边框 token。业务操作组与系统副操作组之间保留 8px。业务主操作通过 `primaryAction` 使用 Ant `Button type="primary"`，辅助操作通过 `secondaryActions` 使用普通 Ant Button，不使用 link / text 按钮；业务按钮间距为 `layout.buttonGap`（8px）。隐藏标题或设置项时业务操作仍右对齐。`extra` 兼容自定义内容，并排在主操作之前。状态单元格复用 [PlatformTableValue](./PlatformTableValue.tsx) 的默认 Badge 语义；类型、种类、性质等分类单元格默认使用纯文本，只有显式指定 `display="tag"` 时才使用 Tag。
 
 查询 `actions` 组内顺序固定为辅助按钮在左、主按钮在右；主按钮必须是组内最右侧业务按钮，响应式换行也保持该顺序。
 
@@ -32,13 +32,13 @@
 
 表格发生横向溢出时，操作列默认固定在右侧：使用 `fixed: 'right'`，并配置 `scroll.x`；`PlatformTable` 会识别标题为“操作”或 action/actions 键的列并自动补齐这两个设置，显式的 `fixed` 和 `scroll` 优先级更高。固定列沿用 Ant Table 的 `*-shadow` 伪元素阴影；固定单元格需要保持独立层叠上下文和不透明背景，但带阴影标记的单元格必须允许 `overflow: visible`，不得用 `contain: paint` 裁剪阴影。
 
-多模块页内的详情复用同文件导出的 `PlatformModuleDescriptions`，默认三列，行间距读取 `layout.moduleDetailRowGap`（12px）；可通过 `column`、`rowGap` 按要求调整。它仅通过局部 ConfigProvider 设置 Descriptions Token，不影响详情抽屉。详情模块传 `detail`，相邻详情模块由公共 Shell 使用灰色分割线分隔，模块标题下不重复放线。含 Table 的模块显式设置 `hasTable`（包括表格与详情混合的模块），自动移除标题下分割线及标题到表格顶部的 16px 留白；模块内表格不传 Table.title、不默认插入 PlatformTableToolbar；用户要求某项工具时，将其余 show* 参数设为 false，仅启用指定项并绑定真实交互。Tabs 自身导航线、表头及表格行分隔线保留。
+多模块页内的详情复用同文件导出的 `PlatformModuleDescriptions`，默认三列，行间距读取 `layout.moduleDetailRowGap`（12px）；可通过 `column`、`rowGap` 按要求调整。它仅通过局部 ConfigProvider 设置 Descriptions Token，不影响详情抽屉。详情模块传 `detail`，每个详情模块使用主题容器色（浅色模式为白色）、16px 内距和 4px 圆角，模块之间留 12px，不使用纵向灰线或标题下分割线。含 Table 的模块显式设置 `hasTable`（包括表格与详情混合的模块），自动移除标题下分割线及标题到表格顶部的 16px 留白；模块内表格不传 Table.title、不默认插入 PlatformTableToolbar；用户要求某项工具时，将其余 show* 参数设为 false，仅启用指定项并绑定真实交互。Tabs 自身导航线、表头及表格行分隔线保留。
 
 多模块表单使用同文件导出的 `PlatformModuleFormGrid`，默认 `columns={3}`，父级 Ant `Form` 使用 `layout="vertical"`；列间、行间读取 `layout.elementGap`（16px），可将单个字段设置为 `platform-module-form-wide` 占满整行，窄屏自动单列。新增 / 编辑页通过 `PlatformPageFooter` 默认启用全局吸底操作栏；详情页默认不启用。操作栏使用 Ant `Space`，始终右对齐，辅助操作在左、主操作在最右，间距读取 `layout.buttonGap`（8px），允许页面显式传 `visible`、`summary` 或自定义 actions。
 
 Modal / Drawer 表单使用 `PlatformOverlayFormGrid`，默认两列，字段行间和列间均为 `layout.elementGap`（16px）；新增 / 编辑不超过 10 个字段默认使用 Modal，超过 10 个字段使用 Drawer，只有需求明确要求独立页时才切换到独立表单规则；编辑复用新增的浮层类型、字段布局和校验。需要占满整行的字段使用 `platform-overlay-form-wide`。单列表单也保持字段间 16px 纵向间距，查询、表单、按钮、label 和 Table 正文默认常规体 400；所有语义加粗由 `theme.token.fontWeightStrong` 设为 500（中黑体），Table 表头同步 `theme.components.Table.fontWeightStrong`，主列表和详情内表格一致。深色主题下主按钮只保留主题主色填充，不出现白色底边、白色边框或默认阴影；该规则同时覆盖页面内按钮和挂载在 Shell 外的 Modal / Drawer Portal。字体统一由 `PlatformProvider` 的主题继承标准系统字体栈，含挂载于 Shell 外的弹层；Shell 不默认注册本地字体别名。
 
-详情抽屉或同一内容容器内的分组，使用 `.page-stack` 包裹相邻 `.platform-detail-section`：父级 gap 在线前留 16px，后组 padding-top 在线后留 16px，均来自 `layout.elementGap`。详情 Drawer 加 `platform-detail-overlay`，其内容区四边沿用 Ant 默认 `24px` body padding，分组标题到内容使用 `layout.detailTitleGap`（默认 12px）；Modal 保持现有标题分割线、正文留白和底部操作区标准。Drawer 通过 `PlatformProvider` 的 `drawer.styles.root` 接收 `--ops-element-gap`、`--ops-detail-divider` 和 `--ops-detail-title-gap`；Modal 继续通过 `ModalDividerDefaults` 使用原有间距，不使用详情 Drawer 覆盖。不要通过修改挂载位置或全局覆盖 Ant 样式解决。独立新标签页的 Card 外间距仍使用 `layout.newTabModuleGap`。
+独立详情页使用白色主题容器模块，每块内距 16px、圆角 4px，模块间隙固定 12px，不添加纵向分割线。详情 Drawer 加 `platform-detail-overlay`，内容区保持白色主题容器底色和 24px body padding；只读描述使用 `PlatformModuleDescriptions`，分组之间保留横向分隔线，线条上下各留 24px，不渲染卡片。Modal 保持现有标题分割线、正文留白和底部操作区标准。Drawer 通过 `PlatformProvider` 的 `drawer.styles.root` 注入容器色、分隔线和详情标题间距变量，不能依赖 Portal 继承 Shell 的 CSS 变量。不要通过修改挂载位置解决样式。独立新标签页的 Card 外间距仍使用 `layout.newTabModuleGap`。
 
 平台主色默认 #436bef，由 `theme.token.colorPrimary` 统一维护。白色导航的选中项、链接、信息提示、主按钮、分页和页签按主题派生，成功、警告和错误保留独立语义色。一、二级菜单、项目列表与面包屑统一为常规字重 400，当前项、选中项和展开状态均不加粗；HTML Runtime 通过公开语义属性和本地样式表达这些状态。
 
@@ -73,4 +73,4 @@ Shell 只遵循本文件、`shell-contract.md` 和平台配置中的区域关系
 
 独立表单页补充规则：分组或多表单信息默认使用 `PlatformModuleFormGrid columns={3}`，只有业务明确需要时才使用 `columns={4}`；各分组模块为白色 4px 圆角。此类新增 / 编辑页使用通栏白色 `PlatformPageFooter` 吸底，操作组右对齐，辅助按钮在左、主按钮在最右、间距 8px。少量表单信息改为单模块内居中操作，不使用全局 footer，主按钮在左、辅助按钮在右、间距 8px。
 
-独立详情页补充规则：每个信息分组使用主题容器色模块（浅色模式为白色），模块标题为 16px 加粗，模块上下左右内边距为 16px，模块间距为 12px，正文使用 `PlatformModuleDescriptions` 等详情描述组件。页面顶部不添加返回列表按钮或与其配套的页面级标题，模块标题仍保留。
+独立详情页补充规则：每个信息分组使用主题容器色模块（浅色模式为白色），模块标题为 16px 加粗，模块上下左右内边距为 16px，模块间距为 12px，不使用纵向灰线；正文使用 `PlatformModuleDescriptions` 等详情描述组件。页面顶部不添加返回列表按钮或与其配套的页面级标题，模块标题仍保留。

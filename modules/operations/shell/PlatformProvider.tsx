@@ -27,6 +27,7 @@ export function PlatformProvider({ children }: PropsWithChildren) {
     return next;
   }, [mode]);
   const customTheme: ThemeConfig = useMemo(() => ({ ...config.theme, algorithm: algorithms }), [algorithms]);
+  const resolvedTokens = useMemo(() => theme.getDesignToken(customTheme), [customTheme]);
   return (
     <ConfigProvider locale={zhCN}
       componentSize={config.componentSize as 'small' | 'middle' | 'large'}
@@ -36,6 +37,7 @@ export function PlatformProvider({ children }: PropsWithChildren) {
         '--ops-element-gap': `${config.layout.elementGap}px`,
         '--ops-detail-divider': config.layout.queryDividerColor,
         '--ops-detail-title-gap': `${config.layout.detailTitleGap}px`,
+        '--ops-card-bg': resolvedTokens.colorBgContainer,
       } as CSSProperties } }}
       theme={{ ...customTheme,
         token: { colorLink: customTheme.token?.colorPrimary, colorInfo: customTheme.token?.colorPrimary,

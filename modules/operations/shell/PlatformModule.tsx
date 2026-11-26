@@ -13,7 +13,7 @@ export function PlatformModule({ title, description, extra, tabs, tabsMode = 'he
   showDivider?: boolean;
   /** Multi-module Table content is flush with the module header and has no title divider. */
   hasTable?: boolean;
-  /** Detail modules use separators between adjacent modules instead of a divider under each title. */
+  /** Detail modules use the shared 12px module gap without per-title dividers. */
   detail?: boolean;
   children?: ReactNode;
 }) {

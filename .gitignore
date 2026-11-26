@@ -1,12 +1,9 @@
-/changes/
-/chanegs/
 .cache/
 node_modules/
 dist/
-preview-assets/
-preview.html
-preview-build.json
-ops-page-spec-build.json
 .pnpm-store/
 .DS_Store
 *.log
+
+# Change sources and previews remain local and are not published.
+/changes/

@@ -1,8 +1,8 @@
 /* Spec business content only. Framework styles come from shared shell.css. */
 .ops-spec-description-value { white-space: pre-wrap; overflow-wrap: anywhere; }
 .ops-spec-detail-title { margin: 0 0 var(--ops-detail-title-gap, 12px); font-size: 16px; font-weight: var(--ops-strong-font-weight, 500); }
-.platform-independent-detail-page { gap: var(--ops-new-tab-module-gap, 12px); }
-.platform-independent-detail { gap: var(--ops-new-tab-module-gap, 12px); }
+.platform-independent-detail-page { gap: var(--ops-detail-module-gap, 12px); }
+.platform-independent-detail { gap: var(--ops-detail-module-gap, 12px); }
 .platform-independent-detail > .platform-detail-section { padding: 16px; background: var(--ops-card-bg); border-radius: 4px; }
 .platform-independent-detail > .platform-detail-section + .platform-detail-section { border-top: 0; padding-top: 16px; }
 .platform-independent-detail > .platform-detail-section > .ops-spec-detail-title { margin: 0 0 12px; font-size: 16px; font-weight: var(--ops-strong-font-weight, 500); }
@@ -27,8 +27,15 @@
 .platform-pagination-page:hover { color: var(--ops-primary); background: var(--ops-primary-bg-soft); }
 .platform-pagination-page.is-active { color: #fff; background: var(--ops-primary); border-color: var(--ops-primary); }
 .platform-pagination-page:focus-visible, .platform-pagination-control:focus-visible, .platform-pagination-size:focus-visible { outline: 2px solid var(--ops-primary); outline-offset: 1px; }
+.platform-pagination-glyph { position: relative; display: inline-block; width: 18px; height: 18px; color: currentColor; }
+.platform-pagination-glyph::before, .platform-pagination-glyph::after { content: ""; position: absolute; display: block; }
+.platform-pagination-glyph::before { top: 1px; bottom: 1px; width: 1.5px; border-radius: .75px; background: currentColor; }
+.platform-pagination-glyph::after { top: 4px; width: 9px; height: 9px; }
+.platform-pagination-glyph-first::before { left: 2px; }
+.platform-pagination-glyph-first::after { left: 7px; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.platform-pagination-glyph-last::before { right: 2px; }
+.platform-pagination-glyph-last::after { right: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); }
 .platform-pagination-ellipsis { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 32px; color: var(--ops-text-muted); }
-.platform-pagination-size { width: 104px; height: 32px; padding: 0 8px; color: var(--ops-text); background: var(--ops-card-bg); border: 1px solid var(--ops-border); border-radius: 4px; font: inherit; }
 .ops-spec-title-with-statistics { display: inline-flex; align-items: baseline; gap: 12px; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; }
 .ops-spec-title-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ops-spec-statistics { display: inline-flex; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 400; }

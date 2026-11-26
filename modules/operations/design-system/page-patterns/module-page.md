@@ -38,8 +38,8 @@
 
 - 详情使用 Ant `Descriptions`，默认三列，行与行之间留 12px。复用 `PlatformModule.tsx` 导出的 `PlatformModuleDescriptions`，默认 `column={3}`、`size="middle"`；间距来自 `layout.moduleDetailRowGap`。按用户要求可覆盖 `column` 或 `rowGap`，内容换行时行高自然增长。上下间距不叠加为 24px，最后一行不留额外行间距。
 - 模块标题保留；Table 默认不传 `title`，不添加表格独立标题和刷新、密度、列设置工具栏。用户明确要求时只添加对应项：若使用 `PlatformTableToolbar`，将其余 `show*` 设为 false，开启项需接入交互。这条覆盖普通查询列表的工具栏默认规则。
-- 只要模块内含 Table（包括与详情混合或放在业务 Tabs 内），该模块设置 `hasTable`，同时去掉模块标题下方分割线和标题到表格之间的 16px 顶部留白。保留表格列标题、表头和行分隔线，也不隐藏 Tabs 导航线。纯详情模块不在标题下单独放分割线，详情模块之间由相邻模块分隔线表达。
-- 详情模块之间使用灰色分割线，模块标题下不重复放线。详情模块传 `detail` 给 `PlatformModule`；Drawer 或同一内容容器内的自定义详情分组使用 `.page-stack` 包裹 `.platform-detail-section`，间隔为“上块内容 → 16px → 1px 灰线 → 16px → 下块标题”，间距取 `layout.elementGap`。父级 gap 负责线前间距，后一分组 padding-top 负责线后间距，不再叠加 margin；首块前、末块后不补分隔线或额外分组间距。公共 Provider 通过 Drawer / Modal 的公开语义样式把变量传入弹层，不能依赖 Portal 继承 Shell 的 CSS 变量。独立新标签页 Card 之间的灰色外间距仍按 `layout.newTabModuleGap`；表格模块内部仍按 `hasTable` 规则处理。
+- 只要模块内含 Table（包括与详情混合或放在业务 Tabs 内），该模块设置 `hasTable`，同时去掉模块标题下方分割线和标题到表格之间的 16px 顶部留白。保留表格列标题、表头和行分隔线，也不隐藏 Tabs 导航线。纯详情模块不在标题下单独放分割线，模块之间留 12px 间距。
+- 独立详情页的详情模块使用白色主题容器色 Card，各模块之间留 12px，不使用纵向灰色分割线。详情模块传 `detail` 给 `PlatformModule`；模块标题到正文间距为 12px。列表内详情 Drawer 保持白色内容区，使用 `.platform-detail-stack` 包裹 `.platform-detail-section` 与 `PlatformModuleDescriptions`；Drawer 分组不使用模块卡片内距或圆角，相邻分组的横向分隔线上下各留 24px。Drawer body 保留 24px 外沿留白。公共 Provider 通过 Drawer 的公开语义样式传入容器色和分隔线变量，不能依赖 Portal 继承 Shell 的 CSS 变量。独立详情页使用详情专用的 12px 间距；非详情独立页面的 Card 外间距仍按 `layout.newTabModuleGap`，表格模块内部仍按 `hasTable` 规则处理。
 
 ```tsx
 import { PlatformModule, PlatformModuleDescriptions } from './platform/PlatformModule';
@@ -52,7 +52,7 @@ import { PlatformModule, PlatformModuleDescriptions } from './platform/PlatformM
 </PlatformModule>
 ```
 
-验收：详情每行默认三项、行间距 12px；相邻详情模块之间有灰色分割线，模块标题下不重复放线；Drawer / Modal 或同一内容容器内的详情分组在线前、线后各有 16px 间距，使用平台配置且不重复叠加；默认表格无独立标题及三项设置入口；含表格的模块无标题分割线，标题到表格顶部无额外 16px 留白；普通查询列表仍有默认工具栏。
+验收：详情每行默认三项、行间距 12px；独立详情页相邻模块均为白色模块，内距 16px、间距 12px，无纵向灰线或标题下分割线；详情 Drawer 使用白色内容区和 24px 外沿留白，分组间横向分隔线上下各留 24px；默认表格无独立标题及三项设置入口；含表格的模块无标题分割线，标题到表格顶部无额外 16px 留白；普通查询列表仍有默认工具栏。
 
 ## 多模块业务 Tabs
 

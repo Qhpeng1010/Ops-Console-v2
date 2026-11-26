@@ -3,9 +3,9 @@
 
   const platform = window.OpsPlatform;
   if (!platform) throw new Error('Missing local shared platform bundle.');
-  const { React, createRoot, App, Badge, Button, DatePicker, Divider, DoubleLeftOutlined, DoubleRightOutlined,
+  const { React, createRoot, App, Badge, Button, DatePicker, Divider,
     DownOutlined, Drawer, Dropdown, Empty, Form, Input, InputNumber, LeftOutlined, Modal, RightOutlined,
-    Select, Space, Tag, Typography, Upload, UploadOutlined,
+    Select, Space, Typography, Upload, UploadOutlined,
     PlatformProvider, PlatformShell, PlatformQueryForm, PlatformTable,
     PlatformTableToolbar, PlatformModuleDescriptions, PlatformModuleFormGrid, PlatformOverlayFormGrid, PlatformPageFooter, withModalDividers } = platform;
   const h = React.createElement;
@@ -19,6 +19,14 @@
     if (option && typeof option === 'object') return option;
     return { label: String(option ?? ''), value: option };
   });
+  const actionColumnWidth = (baseWidth, actionCount) => {
+    const base = Number(baseWidth) > 0 ? Number(baseWidth) : 130;
+    const count = Math.max(1, Number(actionCount) || 1);
+    return Math.max(96, base + (count - 2) * 16);
+  };
+  const visibleActionCount = (table, row) => (table.detail ? 1 : 0)
+    + (table.rowActions || []).filter(action => !action.visibleWhen || String(row?.[action.visibleWhen.field]) === String(action.visibleWhen.value)).length;
+  const maxVisibleActionCount = (table, rows) => Math.max(1, ...(rows || []).map(row => visibleActionCount(table, row)));
 
   function FileField({ value, onChange, accept, placeholder }) {
     const fileList = value ? [{ uid: 'ops-spec-upload', name: value.name, status: 'done' }] : [];
@@ -112,7 +120,7 @@
   function readField(row, field) {
     const value = row[field.key];
     if (field.format === 'status') return h(Badge, { className: 'ops-spec-status', status: field.statusTones?.[value] || field.statusTone || 'processing', text: formatValue(value) });
-    if (field.format === 'category') return h(Tag, { className: 'ops-spec-category' }, formatValue(value));
+    if (field.format === 'category') return formatValue(value);
     if (field.format === 'amount') return isEmpty(value) ? '—' : `${Number(value).toLocaleString('zh-CN', { minimumFractionDigits: field.precision ?? 2, maximumFractionDigits: field.precision ?? 2 })}`;
     if (['name', 'phone', 'credential', 'sensitive'].includes(field.format)) return maskValue(value, field.format, field.mask);
     if (field.format === 'list') return Array.isArray(value) ? value.map(formatValue).join(field.separator || '、') || '—' : formatValue(value);
@@ -192,13 +200,13 @@
   function DetailContent({ record, independent = false }) {
     const detail = spec.list.table.detail;
     if (!detail) return null;
-    return record && h('div', { className: independent ? 'page-stack platform-independent-detail' : 'page-stack' }, (detail.groups || []).map(group => h('section', { key: group.key, className: 'platform-detail-section' },
+    return record && h('div', { className: independent ? 'page-stack platform-detail-stack platform-independent-detail' : 'page-stack platform-detail-stack' }, (detail.groups || []).map(group => h('section', { key: group.key, className: 'platform-detail-section' },
       h('h3', { className: 'ops-spec-detail-title' }, group.title),
       group.fields
         ? h(PlatformModuleDescriptions, { column: group.columns || 3, items: group.fields.map(field => ({
           key: field.key, label: field.label, span: field.span,
           children: h('span', { className: 'ops-spec-description-value' }, field.format === 'category'
-            ? h(Tag, null, formatValue(record[field.key]))
+            ? formatValue(record[field.key])
             : field.format === 'status' ? h(Badge, { status: field.statusTones?.[record[field.key]] || field.tone || 'processing', text: formatValue(record[field.key]) })
               : ['name', 'phone', 'credential', 'sensitive'].includes(field.format) ? maskValue(record[field.key], field.format, field.mask)
                 : field.format === 'expandable-list' ? readField(record, field) : formatValue(record[field.key])),
@@ -229,17 +237,16 @@
     return h('div', { className: 'platform-table-pagination', 'aria-label': '分页' },
       h('div', { className: 'platform-pagination-summary' },
         h('span', { className: 'platform-pagination-total' }, `共 ${total} 条记录`),
-        h('select', { className: 'platform-pagination-size', value: pageSize, 'aria-label': '每页条数', onChange: event => onChange?.(1, Number(event.target.value)) },
-          sizes.map(size => h('option', { key: size, value: size }, `${size}条/页`))),
+        h(Select, { className: 'platform-pagination-size', value: pageSize, 'aria-label': '每页条数', options: sizes.map(size => ({ value: size, label: `${size}条/页` })), onChange: size => onChange?.(1, Number(size)) }),
       ),
       h('div', { className: 'platform-pagination-controls' },
-        h('button', { type: 'button', className: 'platform-pagination-control', disabled: safeCurrent <= 1, 'aria-label': '第一页', onClick: () => go(1) }, h(DoubleLeftOutlined)),
+        h('button', { type: 'button', className: 'platform-pagination-control', disabled: safeCurrent <= 1, 'aria-label': '第一页', onClick: () => go(1) }, h('span', { className: 'platform-pagination-glyph platform-pagination-glyph-first', 'aria-hidden': true })),
         h('button', { type: 'button', className: 'platform-pagination-control', disabled: safeCurrent <= 1, 'aria-label': '上一页', onClick: () => go(safeCurrent - 1) }, h(LeftOutlined)),
         h('div', { className: 'platform-pagination-pages' }, pageItems.map((item, index) => typeof item === 'number'
           ? h('button', { key: item, type: 'button', className: `platform-pagination-page${item === safeCurrent ? ' is-active' : ''}`, 'aria-current': item === safeCurrent ? 'page' : undefined, 'aria-label': `第 ${item} 页`, onClick: () => go(item) }, item)
           : h('span', { key: `${item}-${index}`, className: 'platform-pagination-ellipsis', 'aria-hidden': true }, '…'))),
         h('button', { type: 'button', className: 'platform-pagination-control', disabled: safeCurrent >= totalPages, 'aria-label': '下一页', onClick: () => go(safeCurrent + 1) }, h(RightOutlined)),
-        h('button', { type: 'button', className: 'platform-pagination-control', disabled: safeCurrent >= totalPages, 'aria-label': '最后一页', onClick: () => go(totalPages) }, h(DoubleRightOutlined)),
+        h('button', { type: 'button', className: 'platform-pagination-control', disabled: safeCurrent >= totalPages, 'aria-label': '最后一页', onClick: () => go(totalPages) }, h('span', { className: 'platform-pagination-glyph platform-pagination-glyph-last', 'aria-hidden': true })),
       ),
     );
   }
@@ -290,7 +297,7 @@
     }));
     const columns = dataColumns.filter(column => visibleColumnKeys.includes(column.key));
     columns.push({
-      key: 'action', title: '操作', fixed: 'right', width: 110,
+      key: 'action', title: '操作', fixed: 'right', width: actionColumnWidth(110, 1), align: 'center',
       render: (_, row) => h(Button, { type: 'link', className: 'table-action-link', onClick: () => {
         if (page.detailPresentation === 'page' && page.detailPageKey) openPage(page.detailPageKey, { terminalNo: String(row.terminalNo) });
       } }, '查看详情'),
@@ -435,7 +442,7 @@
   }
 
   function PayeeDetailContent({ page, row }) {
-    return h('div', { className: 'page-stack' }, (page.detail?.groups || []).map(group =>
+    return h('div', { className: 'page-stack platform-detail-stack' }, (page.detail?.groups || []).map(group =>
       h('section', { key: group.key, className: 'platform-detail-section' },
         h('h3', { className: 'ops-spec-detail-title' }, group.title),
         h(PlatformModuleDescriptions, { column: group.columns || 3, items: payeeDetailItems(row, group.fields) }),
@@ -470,12 +477,12 @@
     const dataColumns = (page.columns || []).map(column => ({
       key: column.key, title: column.title, dataIndex: column.key, width: column.width, ellipsis: column.ellipsis,
       render: (_, row) => column.format === 'status' ? payeeStatus(row[column.key])
-        : column.format === 'category' ? h(Tag, { className: 'ops-spec-category' }, formatValue(row[column.key]))
+        : column.format === 'category' ? formatValue(row[column.key])
           : formatValue(row[column.key]),
     }));
     const columns = dataColumns.filter(column => visibleColumnKeys.includes(column.key));
     columns.push({
-      key: 'action', title: '操作', fixed: 'right', width: 150,
+      key: 'action', title: '操作', fixed: 'right', width: actionColumnWidth(150, 2), align: 'center',
       render: (_, row) => h(Space, { size: 8 },
         h(Button, { type: 'link', className: 'table-action-link', onClick: () => {
           if (page.detailPresentation === 'page' && page.detailPageKey) openPage(page.detailPageKey, { [page.rowKey]: String(row[page.rowKey]) });
@@ -559,7 +566,7 @@
     return (fields || []).map(field => ({
       key: field.key, label: field.label, span: field.span,
       children: field.format === 'status' ? payeeStatus(row[field.key])
-        : field.format === 'category' ? h(Tag, { className: 'ops-spec-category' }, formatValue(row[field.key]))
+        : field.format === 'category' ? formatValue(row[field.key])
           : h('span', { className: 'ops-spec-description-value' }, formatValue(row[field.key])),
     }));
   }
@@ -650,7 +657,9 @@
     const selectionKey = table.selection?.keyField || table.rowKey;
     const selectedRows = shown.filter(row => selectedKeys.includes(row[selectionKey]));
     if (table.detail || rowActions.length) actualColumns.push({
-      key: 'action', title: '操作', fixed: 'right', width: table.actionWidth || (table.actionDisplay === 'expanded' ? 240 : 150),
+      key: 'action', title: '操作', fixed: 'right', width: table.actionDisplay === 'expanded'
+        ? (table.actionWidth || 240)
+        : actionColumnWidth(table.actionWidth || 150, maxVisibleActionCount(table, shown)), align: 'center',
       render: (_, row) => {
         const actions = [
           ...(table.detail ? [{ key: 'detail', label: '查看详情', onClick: () => table.detail.presentation === 'page'

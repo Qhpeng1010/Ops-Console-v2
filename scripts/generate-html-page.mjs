@@ -105,14 +105,28 @@ function uniqueFields(labels, indexByLabel) {
   });
 }
 
-function titleFrom(request) {
-  const source = request
-    .replace(/(?:新增|新建|创建|生成|制作|做一个)\s*(?:一个|一份|一张)?\s*(?:Change\s*[:：]\s*)?/u, '')
+function requestNameSource(request) {
+  return String(request || '')
+    .replace(/^\s*(?:用|使用)\s*(?:Ops Console v2|ops-console-v2|ops-page-skill|yee-boss-html-page-skill|Yee Boss HTML)\s*/iu, '')
+    .replace(/^\s*(?:新)?(?:生成|创建|制作|做)\s*(?:一个|一份|一张)?\s*/u, '')
+    .replace(/^\s*(?:新增|新建)\s*(?:一个|一份|一张)?\s*/u, '')
     .trim();
-  const match = source.match(/(?:生成|创建|做一个|实现一个|制作一个)\s*([^。；;\n]+?)(?:页面|界面|列表|管理页|管理后台)(?:页面|界面|列表|管理页|管理后台)?/u);
-  if (match?.[1]) return `${match[1].trim().replace(/^一个|^一份|^一张/u, '')}列表`;
+}
+
+function titleFrom(request) {
+  const source = requestNameSource(request);
+  const match = source.match(/^([^。；;\n]+?)(?:的)?(?:页面|界面|列表|管理页|管理后台|页)(?:页面|界面|列表|管理页|管理后台)?/u);
+  if (match?.[1]) {
+    const candidate = match[1].trim().replace(/的$/u, '');
+    return /查询$/u.test(candidate) ? candidate : `${candidate}列表`;
+  }
   const fallback = source.match(/([\u4e00-\u9fffA-Za-z0-9]{2,24})(?:列表|管理|查询)/u)?.[0];
   return fallback || '运营数据列表';
+}
+
+function menuGroupFromTitle(title) {
+  const group = String(title || '').replace(/(?:查询|列表|页面|界面|管理页|页)$/u, '').trim();
+  return group || '业务管理';
 }
 
 function sampleValue(field, rowIndex) {
@@ -293,7 +307,7 @@ function createSpec(changeId, request, route) {
     status: 'ready',
     runtime: 'ops-page-spec',
     metadata: { changeId, title, family: 'list', request },
-    shell: { projectKey: 'merchant-service', projectName: '商户服务管理', group: 'Ops Console 运营', pageKey: changeId, brand: 'Ops Console v2' },
+    shell: { projectKey: 'merchant-service', projectName: '商户服务管理', group: menuGroupFromTitle(title), pageKey: changeId, brand: 'Ops Console v2' },
     list,
     assumptions: ['页面使用本地 mock 数据，未接入真实 API、认证和权限服务。', '字段和选项按自然语言中明确的业务信息生成，未明确的字段采用可替换演示值。'],
     decisions: [{ subject: '输出形态', choice: 'Ops Console v2 规则映射到本地 HTML Runtime', reason: '保留可直接打开的预览和真实交互，不依赖 MCP 或 Vue 构建环境。' }],

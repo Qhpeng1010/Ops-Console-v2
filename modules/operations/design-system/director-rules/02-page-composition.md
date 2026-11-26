@@ -24,7 +24,7 @@
 
 - **CMP-09 DEFAULT**：短任务优先 Modal，带上下文的详情或编辑优先 Drawer，复杂关联、长任务或需要独立地址时使用新标签页；字段数量不能单独决定载体。
 - **CMP-10 DEFAULT**：多模块页使用主题容器色 Ant Card 模块。单模块撑满主题页面背景；多模块按内容自然增高，模块间距为 `layout.newTabModuleGap`（12px），外侧留白为 `layout.newTabPadding`（12px）。
-- **CMP-11 DEFAULT**：多模块详情默认使用 `PlatformModuleDescriptions` 三列、行间距 12px；相邻详情模块之间使用灰色分割线。含 Table 的模块传 `hasTable`，不默认增加模块标题下分割线、独立表格标题或三项表格设置。
+- **CMP-11 DEFAULT**：独立详情页的详情分组使用白色主题容器模块，内距 16px、圆角 4px，模块之间间距 12px，不使用纵向灰色分割线。详情 Drawer 保持白色主题容器底色与 24px 外沿留白，正文使用 `PlatformModuleDescriptions`；相邻分组沿用横向分隔线，线条上下各留 24px，不使用模块卡片样式。详情默认使用 `PlatformModuleDescriptions` 三列、行间距 12px。含 Table 的独立详情模块传 `hasTable`，不默认增加模块标题下分割线、独立表格标题或三项表格设置。
 - **CMP-12 DEFAULT**：多模块业务 Tabs 使用 Ant `Tabs`，未指定位置时与第一个模块融合。同一模块默认在标题和 Tabs 中二选一，只有明确要求标题下子 Tabs 才同时保留。
 - **CMP-13 DEFAULT**：Modal / Drawer 表单使用 `PlatformOverlayFormGrid`，默认按字段顺序左右两列纵向排列，字段上下和列间距均为 16px；调用方可通过表单 `columns` 配置自定义列数；备注等特殊字段可使用 `platform-overlay-form-wide` 单独占满一列，关联表格等确需通栏的内容也可显式占满整行。
 - **CMP-14 DEFAULT**：新增或编辑表单字段超过 10 条时使用 Drawer 承载，字段数不超过 10 条时默认使用 Modal；需求明确指定更长任务使用独立页时服从明确载体。

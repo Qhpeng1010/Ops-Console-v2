@@ -139,6 +139,9 @@ try {
     'background-image: none !important',
     '.table-action-link { display: inline-block',
   ]) if (!shellCss.includes(invariant)) errors.push(`Canonical Shell missing fixed-column invariant: ${invariant}`);
+  for (const invariant of ['height: 44px !important', 'box-sizing: border-box !important', 'line-height: 22px !important', 'padding-block: 0 !important', '.platform-pagination-control:disabled { color: #CCCCCC']) {
+    if (!shellCss.includes(invariant)) errors.push(`Canonical Shell missing visual rule: ${invariant}`);
+  }
   if (/ant-table-cell-fix-(?:left|right|start|end)[^{]*\{[^}]*contain:\s*paint/u.test(shellCss)) {
     errors.push('Canonical Shell must not clip fixed-column shadow pseudo-elements with contain: paint');
   }
@@ -167,6 +170,19 @@ try {
   if (/<input[^>]+type=["']file["']/u.test(specRuntime)) {
     errors.push('Ops Page Spec Runtime must not add a business-level native file input');
   }
+  for (const invariant of ['platform-pagination-glyph-first', 'platform-pagination-glyph-last', 'actionColumnWidth', 'maxVisibleActionCount', "key: 'action', title: '操作', fixed: 'right'", "if (field.format === 'category') return formatValue(value)"]) {
+    if (!specRuntime.includes(invariant)) errors.push(`Ops Page Spec Runtime missing visual rule: ${invariant}`);
+  }
+  const specRuntimeCss = await readFile(join(root, 'modules/operations/runtime/ops-page-spec.css'), 'utf8');
+  for (const invariant of ['.platform-pagination-glyph {', 'width: 18px; height: 18px', 'width: 1.5px; border-radius: .75px', '.platform-pagination-glyph-first::after', 'left: 7px; border-left: 1.5px solid currentColor', '.platform-pagination-glyph-last::after', 'right: 7px; border-right: 1.5px solid currentColor']) {
+    if (!specRuntimeCss.includes(invariant)) errors.push(`Ops Page Spec Runtime CSS missing pagination glyph rule: ${invariant}`);
+  }
+  for (const invariant of ['.platform-independent-detail-page { gap: var(--ops-detail-module-gap, 12px); }', '.platform-independent-detail { gap: var(--ops-detail-module-gap, 12px); }', '.platform-independent-detail > .platform-detail-section { padding: 16px; background: var(--ops-card-bg); border-radius: 4px; }']) {
+    if (!specRuntimeCss.includes(invariant)) errors.push(`Ops Page Spec Runtime CSS missing detail-module styling: ${invariant}`);
+  }
+  if (!specRuntime.includes("h(Select, { className: 'platform-pagination-size'")) {
+    errors.push('Ops Page Spec Runtime must use shared Select for pagination size');
+  }
   const templatePages = await readFile(join(root, 'assets/frontend-template/src/pages.tsx'), 'utf8');
   if (/from\s+['"](?:antd|@ant-design\/icons)(?:\/[^'"]*)?['"]/u.test(templatePages)) {
     errors.push('Frontend business template must not import Ant directly; use YeeBossUI');
@@ -189,11 +205,11 @@ try {
     }
   }
   const listRules = await readFile(join(root, 'modules/operations/design-system/page-patterns/list.md'), 'utf8');
-  for (const requirement of ['columnOptions', 'visibleColumnKeys', 'onVisibleColumnKeysChange', 'onRefresh', '默认不提供展开 / 收起', '只有原始需求明确提出', '*-shadow', 'overflow: visible', 'contain: paint']) {
+  for (const requirement of ['columnOptions', 'visibleColumnKeys', 'onVisibleColumnKeysChange', 'onRefresh', '默认不提供展开 / 收起', '只有原始需求明确提出', '*-shadow', 'overflow: visible', 'contain: paint', '44px', '类型、种类、性质等分类字段默认使用纯文本', '操作列 `align: \'center\'`']) {
     if (!listRules.includes(requirement)) errors.push(`List pattern must require wired toolbar capability: ${requirement}`);
   }
   const listContext = await readFile(join(root, 'modules/operations/execution/context-packs/list.md'), 'utf8');
-  for (const requirement of ['*-shadow', 'overflow: visible', 'contain: paint']) {
+  for (const requirement of ['*-shadow', 'overflow: visible', 'contain: paint', '44px', "align: 'center'", '类型、种类、性质等分类字段默认使用纯文本', '竖线 + 箭头', '#CCCCCC']) {
     if (!listContext.includes(requirement)) errors.push(`List context must preserve fixed-column shadow guidance: ${requirement}`);
   }
   const interactionRules = await readFile(join(root, 'modules/operations/design-system/director-rules/03-interaction-quality.md'), 'utf8');
@@ -202,6 +218,9 @@ try {
   }
   if (!interactionRules.includes('INT-18 DEFAULT') || !interactionRules.includes('字段多不能单独触发展开能力')) {
     errors.push('Interaction rules must keep query collapse opt-in');
+  }
+  if (!interactionRules.includes('竖线 + 箭头') || !interactionRules.includes('#CCCCCC')) {
+    errors.push('Interaction rules must define pagination endpoint glyph and disabled color');
   }
   if (/<PlatformQueryForm[^>]*\bcollapsible\b/u.test(templatePages)) {
     errors.push('Frontend template must not enable query collapse by default');
@@ -218,8 +237,21 @@ try {
   for (const requirement of ["className: 'platform-detail-overlay'", "closable: { placement: 'end' }", 'platform-drawer-footer', 'PlatformModuleDescriptions']) {
     if (!detailRuntime.includes(requirement)) errors.push(`Page Spec Runtime must include Detail Drawer recipe: ${requirement}`);
   }
-  if (!shellCss.includes('.platform-detail-overlay .ant-drawer-body { padding: 24px; }')) {
-    errors.push('Canonical Shell must provide 24px Detail Drawer body padding');
+  if (!/\.platform-detail-overlay\s+\.ant-drawer-body\s*\{[^}]*\bpadding:\s*24px\s*;[^}]*background:\s*var\(--ops-card-bg\)/u.test(shellCss)) {
+    errors.push('Canonical Shell must provide a white theme-container Detail Drawer body with 24px padding');
+  }
+  for (const invariant of ['.platform-detail-stack { display: grid; gap: var(--ops-detail-module-gap, 12px);', '.platform-detail-section { min-width: 0; padding: 16px; background: var(--ops-card-bg); border-radius: 4px; }']) {
+    if (!shellCss.includes(invariant)) errors.push(`Canonical Shell missing detail-module styling: ${invariant}`);
+  }
+  for (const invariant of [
+    '.platform-detail-overlay .platform-detail-stack { display: block; gap: 0; }',
+    '.platform-detail-overlay .platform-detail-stack > .platform-detail-section { min-width: 0; padding: 0; background: transparent; border-radius: 0; }',
+    '.platform-detail-overlay .platform-detail-stack > .platform-detail-section + .platform-detail-section { margin-top: 24px; border-top: 1px solid var(--ops-detail-divider, rgba(0, 0, 0, 0.08)); padding-top: 24px; }',
+  ]) {
+    if (!shellCss.includes(invariant)) errors.push(`Canonical Shell missing Drawer-specific description styling: ${invariant}`);
+  }
+  if (/^\.platform-detail-section\s*\+\s*\.platform-detail-section\s*\{[^}]*border-top:/mu.test(shellCss)) {
+    errors.push('Canonical Shell must scope horizontal detail dividers to Drawer content');
   }
   for (const invariant of ['column-gap: var(--ops-query-column-gap, 24px)', 'row-gap: var(--ops-query-row-gap, 16px)', 'gap: var(--ops-query-label-gap, 0)', 'grid-column: -2 / -1']) {
     if (!shellCss.includes(invariant)) errors.push(`Canonical Shell missing query alignment invariant: ${invariant}`);

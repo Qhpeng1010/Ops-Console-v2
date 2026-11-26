@@ -105,6 +105,18 @@ test('fast list generation parses plain condition and list headings with domain 
   assert.equal(spec.list.table.rowKey, 'bankCardNo');
 });
 
+test('fast list generation derives the business menu group from the request name', async t => {
+  const dir = await temporary(t);
+  const request = resolve(dir, 'request.txt');
+  await writeFile(request, '用 Ops Console v2 新生成一个发票管理查询的页面。条件：发票类型、编号、时间、状态。列表：发票类型、编号、时间、状态、税局编号、税局ID、易宝商编。');
+  const target = resolve(dir, 'invoice-management');
+  command('generate-html-page.mjs', ['--out', target, '--request-file', request], dir);
+  const spec = JSON.parse(await readFile(resolve(target, 'page-spec.json'), 'utf8'));
+  assert.equal(spec.metadata.title, '发票管理查询');
+  assert.equal(spec.shell.group, '发票管理');
+  assert.equal(spec.list.table.title, '发票管理查询');
+});
+
 test('component rules stay attached to file and modal requests', async () => {
   const routed = await resolveOpsPageRoute('商户列表，支持新增弹窗并上传文件');
   assert.equal(routed.mode, 'ops-page-spec');

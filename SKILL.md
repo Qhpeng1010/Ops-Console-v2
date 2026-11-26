@@ -104,9 +104,10 @@ React 页面必须满足以下契约：
 ```
 
 - `Drawer`、`Button` 和 `PlatformModuleDescriptions` 从 `src/platform/YeeBossUI.tsx` 获取；业务页面不得直接导入底层 UI 库。
-- `className="platform-detail-overlay"` 是详情抽屉语义类，提供规范的 24px 内容区内距。
+- `className="platform-detail-overlay"` 是详情抽屉语义类，提供主题容器底色（浅色模式为白色）和 24px 内容区内距。
 - `closable={{ placement: 'end' }}` 固定右上角关闭按钮；footer 必须用 `.platform-drawer-footer` 右对齐只读“关闭”按钮。
-- 详情描述优先使用 `PlatformModuleDescriptions`，分组内容使用 `.page-stack` 与相邻 `.platform-detail-section`；不要在标题下手动插入分割线。
+- 详情正文使用 `PlatformModuleDescriptions`。Drawer 分组放在白色内容区内，使用 `.platform-detail-stack` 与 `.platform-detail-section`；相邻分组沿用 1px 横向分隔线，线条上下各留 24px，不套用独立详情页的卡片样式。
+- 白色信息模块、16px 内距、4px 圆角和 12px 模块间距只用于明确打开的新标签独立详情页。
 - Page Spec Runtime 已内置这套配方；React 页面必须在 `src/pages.tsx` 中逐项检查以上属性后再构建。
 
 ## 验证
