@@ -5,7 +5,7 @@ import { DoubleLeftOutlined, DoubleRightOutlined, DownOutlined, LeftOutlined, Ri
 export { React };
 export { DoubleLeftOutlined, DoubleRightOutlined, DownOutlined, LeftOutlined, RightOutlined, UploadOutlined };
 export { createRoot } from 'react-dom/client';
-export { App, Badge, Button, DatePicker, Divider, Drawer, Dropdown, Empty, Form, Input, InputNumber, Modal, Pagination, Select, Space, Tag, Typography, Upload } from 'antd';
+export { App, Badge, Button, DatePicker, Divider, Drawer, Dropdown, Empty, Form, Input, InputNumber, Modal, Pagination, Select, Space, Tag, Tooltip, Typography, Upload } from 'antd';
 export { PlatformProvider } from '../shell/PlatformProvider';
 export { PlatformShell } from '../shell/PlatformShell';
 export { PlatformQueryForm } from '../shell/PlatformQueryForm';

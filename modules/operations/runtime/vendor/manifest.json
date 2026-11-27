@@ -19,7 +19,7 @@
   "sources": {
     "assets/frontend-template/package.json": "ed6033f263251d4dd94e8fe7ebccaef8a7c481ed599026b9e11916884b668863",
     "assets/frontend-template/pnpm-lock.yaml": "ced57b47b547bd2747bb91a8279a169a70be6e451d2cd62a419018db281bec4f",
-    "modules/operations/runtime/platform-entry.ts": "1a0131d1c5a3a16d3976eb4740505f1c3c11aacf6db083a79cb76945057af0cf",
+    "modules/operations/runtime/platform-entry.ts": "f3fd8b8ebae6d7f811d8522d22988e32c6974ecf69040d55918d7dce55569999",
     "modules/operations/shell/PlatformModule.tsx": "207f2c5aaf845078a0f5507d21cdffbb3ca9ae634e829d1a8ded7b7c6beb7405",
     "modules/operations/shell/PlatformProvider.tsx": "c2d2b459ef36e9b11577d5b04ebb9fff136f747eee731e74f0e196ca50d2ab04",
     "modules/operations/shell/PlatformQueryForm.tsx": "4ca917309cc7660f9bb98510a5d4a1da381c4e539ac9681f7bfff51ec6125bc8",
@@ -34,7 +34,7 @@
     "scripts/build-spec-runtime.mjs": "967955ad27108999d3fc447e4fb8bd35194d86915a6d723b5cec1095a3e12b3c"
   },
   "assets": {
-    "ops-platform.js": "446b98570d5a7a26df8b7e964cf0b7ddbb8a66069494cdb11cff330116e566c6",
+    "ops-platform.js": "648d9be39c5269744dcf832d7b1743a5d67b1930d88eeaca42b9b5b790ca0559",
     "ops-platform.css": "8b03ebda4101c2198ec45cc8b84f58bdda854dba5d01a347ada30662e9f34446"
   }
 }

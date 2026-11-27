@@ -1,5 +1,6 @@
 /* Spec business content only. Framework styles come from shared shell.css. */
 .ops-spec-description-value { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ops-spec-description-value-ellipsis { display: block; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ops-spec-detail-title { margin: 0 0 var(--ops-detail-title-gap, 12px); font-size: 16px; font-weight: var(--ops-strong-font-weight, 500); }
 .platform-independent-detail-page { gap: var(--ops-detail-module-gap, 12px); }
 .platform-independent-detail { gap: var(--ops-detail-module-gap, 12px); }
@@ -12,9 +13,7 @@
 .ops-spec-row-actions-expanded { display: grid; gap: var(--ops-button-gap, 8px); }
 .ops-spec-row-actions-line { display: flex; flex-wrap: wrap; gap: var(--ops-button-gap, 8px); }
 .ops-spec-status { white-space: nowrap; }
-.ops-spec-expandable-cell { max-width: 260px; }
-.ops-spec-expandable-cell summary { cursor: pointer; color: var(--ops-primary, #436bef); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ops-spec-expandable-cell ul { margin: 8px 0 0; padding-inline-start: 18px; white-space: normal; }
+.ops-spec-ellipsis-cell { display: block; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ops-spec-file-control { min-width: 0; }
 .ops-spec-file-control .ant-upload-wrapper { max-width: 100%; }
 .platform-detail-page-header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }

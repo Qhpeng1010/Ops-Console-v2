@@ -7,7 +7,7 @@
 - `table.upload`、`table.downloads.template`、`table.downloads.result` 和 `table.export` 使用浏览器本地文件能力生成或读取演示文件；没有后端时必须在 Change 说明中标记 Mock 边界。
 - `table.create.form.fields[].control: "file"` 使用组件契约登记的 `YeeFileUpload`，由本地 Runtime 的 `Upload` + `UploadOutlined` 适配；不得生成原生 `<input type="file">` 业务控件。表单新增、上传、详情和交互能力必须在 `generation-resources.json` 中保留对应组件契约与注册表读取证据。
 - `query.fields[].control: "async-select"` 支持 mock 延迟、选项加载状态和错误提示；连接真实接口时走 React 模式并保留 loading/error/retry。
-- 列 `format` 支持 `name`、`phone`、`credential`、`sensitive` 脱敏，以及 `expandable-list` 可展开内容；脱敏只影响展示值，不修改源数据。
+- 列 `format` 支持 `name`、`phone`、`credential`、`sensitive` 脱敏，以及兼容格式 `expandable-list`；后者将全部条目拼接为普通文字并省略，悬停 Tooltip 显示全文，不渲染展开箭头或展开列表。说明、描述、简介、备注、内容类字段和显式 `ellipsis` 列遵循列表规则，脱敏只影响展示值，不修改源数据。
 - `detail.presentation: "page"` 配合 `pageKey` 和 `routeParam` 进入 Shell 独立详情页，对象 ID 编码在 hash 查询参数中；缺少对象 ID 或记录时显示空状态。
 - Runtime 是 Page Spec 的执行层，不是规则覆盖层：`additionalPages` 中的 `formPageKey` / `editPageKey` 只有在显式声明 `createPresentation: "page"` 时才会注册独立表单页，`detailPageKey` 只有在显式声明 `detailPresentation: "page"` 时才会注册独立详情页；未声明时按默认 Modal / Drawer 规则处理，规格校验会拒绝隐式独立页。
 

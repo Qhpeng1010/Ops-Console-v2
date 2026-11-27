@@ -5,7 +5,7 @@
   if (!platform) throw new Error('Missing local shared platform bundle.');
   const { React, createRoot, App, Badge, Button, DatePicker, Divider,
     DownOutlined, Drawer, Dropdown, Empty, Form, Input, InputNumber, LeftOutlined, Modal, RightOutlined,
-    Select, Space, Typography, Upload, UploadOutlined,
+    Select, Space, Tooltip, Typography, Upload, UploadOutlined,
     PlatformProvider, PlatformShell, PlatformQueryForm, PlatformTable,
     PlatformTableToolbar, PlatformModuleDescriptions, PlatformModuleFormGrid, PlatformOverlayFormGrid, PlatformPageFooter, withModalDividers } = platform;
   const h = React.createElement;
@@ -15,6 +15,14 @@
     ? '—'
     : typeof value === 'object' ? value.text ?? value.value ?? '—' : String(value);
   const isEmpty = value => value === undefined || value === null || value === '' || Array.isArray(value) && value.length === 0;
+  const isDescriptiveField = field => /说明|描述|简介|备注|内容/u.test([field.title, field.label].filter(Boolean).join(' '));
+  const usesEllipsisTooltip = field => field.format === 'expandable-list' || field.ellipsis === true || field.ellipsis !== false && isDescriptiveField(field);
+  const textColumnProps = field => ({
+    width: field.width ?? (usesEllipsisTooltip(field) ? 260 : undefined),
+    ellipsis: field.format === 'expandable-list' || (field.ellipsis ?? isDescriptiveField(field)),
+  });
+  const tooltipCell = text => text === '—' ? text : h(Tooltip, { title: text, placement: 'topLeft' },
+    h('span', { className: 'ops-spec-ellipsis-cell' }, text));
   const normalizeOptions = options => (Array.isArray(options) ? options : []).map(option => {
     if (option && typeof option === 'object') return option;
     return { label: String(option ?? ''), value: option };
@@ -123,14 +131,13 @@
     if (field.format === 'category') return formatValue(value);
     if (field.format === 'amount') return isEmpty(value) ? '—' : `${Number(value).toLocaleString('zh-CN', { minimumFractionDigits: field.precision ?? 2, maximumFractionDigits: field.precision ?? 2 })}`;
     if (['name', 'phone', 'credential', 'sensitive'].includes(field.format)) return maskValue(value, field.format, field.mask);
-    if (field.format === 'list') return Array.isArray(value) ? value.map(formatValue).join(field.separator || '、') || '—' : formatValue(value);
+    let text = formatValue(value);
+    if (field.format === 'list') text = Array.isArray(value) ? value.map(formatValue).join(field.separator || '、') || '—' : formatValue(value);
     if (field.format === 'expandable-list') {
       const values = Array.isArray(value) ? value : isEmpty(value) ? [] : [value];
-      const summary = values.slice(0, field.previewItems || 2).map(item => formatValue(field.itemKey ? item?.[field.itemKey] : item)).join(field.separator || '、') || '—';
-      const details = values.map((item, index) => h('li', { key: index }, formatValue(field.itemKey ? item?.[field.itemKey] : item)));
-      return h('details', { className: 'ops-spec-expandable-cell' }, h('summary', null, summary), values.length > (field.previewItems || 2) && h('ul', null, details));
+      text = values.map(item => formatValue(field.itemKey ? item?.[field.itemKey] : item)).join(field.separator || '、') || '—';
     }
-    return formatValue(value);
+    return usesEllipsisTooltip(field) ? tooltipCell(text) : text;
   }
 
   function downloadText(content, fileName, mime = 'text/csv;charset=utf-8') {
@@ -205,13 +212,13 @@
       group.fields
         ? h(PlatformModuleDescriptions, { column: group.columns || 3, items: group.fields.map(field => ({
           key: field.key, label: field.label, span: field.span,
-          children: h('span', { className: 'ops-spec-description-value' }, field.format === 'category'
+          children: h('span', { className: `ops-spec-description-value${usesEllipsisTooltip(field) ? ' ops-spec-description-value-ellipsis' : ''}` }, field.format === 'category'
             ? formatValue(record[field.key])
             : field.format === 'status' ? h(Badge, { status: field.statusTones?.[record[field.key]] || field.tone || 'processing', text: formatValue(record[field.key]) })
               : ['name', 'phone', 'credential', 'sensitive'].includes(field.format) ? maskValue(record[field.key], field.format, field.mask)
-                : field.format === 'expandable-list' ? readField(record, field) : formatValue(record[field.key])),
+                : usesEllipsisTooltip(field) ? readField(record, field) : formatValue(record[field.key])),
         })) })
-        : h(PlatformTable, { size: 'middle', rowKey: group.rowKey || 'id', scroll: { x: 'max-content' }, columns: (group.columns || []).map(column => ({ key: column.key, title: column.format === 'amount' ? `${column.title}(${column.unit})` : column.title, dataIndex: column.key, width: column.width, align: column.align, render: (_, row) => readField(row, column) })), dataSource: record[group.dataKey] || [], pagination: { pageSize: 5, hideOnSinglePage: true } }),
+        : h(PlatformTable, { size: 'middle', rowKey: group.rowKey || 'id', scroll: { x: 'max-content' }, columns: (group.columns || []).map(column => ({ key: column.key, title: column.format === 'amount' ? `${column.title}(${column.unit})` : column.title, dataIndex: column.key, ...textColumnProps(column), align: column.align, render: (_, row) => readField(row, column) })), dataSource: record[group.dataKey] || [], pagination: { pageSize: 5, hideOnSinglePage: true } }),
     )));
   }
 
@@ -649,7 +656,7 @@
     const queryFields = query.fields || [];
     const actualColumns = (table.columns || []).filter(column => visible.includes(column.key)).map(column => ({
       key: column.key, title: column.format === 'amount' ? `${column.title}(${column.unit})` : column.title,
-      dataIndex: column.key, width: column.width, ellipsis: column.ellipsis, align: column.align,
+      dataIndex: column.key, ...textColumnProps(column), align: column.align,
       render: (value, row) => readField(row, column),
     }));
     const rowActions = table.rowActions || [];

@@ -33,9 +33,15 @@ test('spec uses actual shared Provider/Shell and public query/table/detail compo
     list: { query: { fields: [{ key: 'orderNo', label: '订单编号', control: 'input' }, { key: 'status', label: '状态', control: 'select', options: ['启用', '停用'] }] }, table: {
       rowKey: 'orderNo', title: '订单列表', actionWidth: 130, columns: [{ key: 'orderNo', title: '订单编号' }, { key: 'amount', title: '订单金额', format: 'amount', unit: '元' }, { key: 'category', title: '订单类型', format: 'category' }],
       statistics: [{ key: 'amount', label: '总金额', aggregate: 'sum', format: 'amount', unit: '元', precision: 2 }],
-      rows: [{ orderNo: 'O1', amount: 12, category: '普通', status: '启用' }, { orderNo: 'O2', amount: 30, category: '加急', status: '启用' }],
+      rows: [
+        { orderNo: 'O1', amount: 12, category: '普通', status: '启用', nutrition: '每份含有丰富维生素与膳食纤维，适合日常营养补充。' },
+        { orderNo: 'O2', amount: 30, category: '加急', status: '启用' },
+      ],
       create: { label: '新增', defaults: { amount: 10 }, form: { title: '新增订单', fields: [{ key: 'amount', label: '金额', control: 'number' }] } },
-      detail: { title: '订单详情', groups: [{ key: 'basic', title: '订单信息', fields: [{ key: 'orderNo', label: '订单编号' }] }] },
+      detail: { title: '订单详情', groups: [{ key: 'basic', title: '订单信息', fields: [
+        { key: 'orderNo', label: '订单编号' },
+        { key: 'nutrition', label: '营养价值说明', format: 'expandable-list', span: 3 },
+      ] }] },
       rowActions: [{ key: 'disable', label: '禁用', visibleWhen: { field: 'status', value: '启用' }, patch: { status: '禁用' },
         confirm: { title: '禁用订单', content: '确认禁用吗？', okText: '确认禁用' } }],
     } },
@@ -109,6 +115,10 @@ test('spec uses actual shared Provider/Shell and public query/table/detail compo
   assert.equal(drawer.props.children.props.className, 'page-stack platform-detail-stack');
   assert.equal(drawer.props.children.props.children[0].props.className, 'platform-detail-section');
   assert.equal(drawer.props.children.props.children[0].props.children[1].type, actual.PlatformModuleDescriptions);
+  const nutritionItem = drawer.props.children.props.children[0].props.children[1].props.items.find(item => item.key === 'nutrition');
+  assert.match(nutritionItem.children.props.className, /ops-spec-description-value-ellipsis/);
+  assert.equal(nutritionItem.children.props.children.type, actual.Tooltip);
+  assert.equal(nutritionItem.children.props.children.props.title, spec.list.table.rows[0].nutrition);
   const createForm = createModal.props.children;
   assert.equal(createForm.props.children.type, actual.PlatformOverlayFormGrid);
   createForm.props.onFinish({ amount: 50 });
@@ -243,8 +253,8 @@ test('spec supports selection, batch tools, async options and cell presentation'
         rowKey: 'id', title: '扩展列表', selection: { enabled: true },
         batchActions: [{ key: 'approve', label: '批量通过', patch: { status: '通过' } }],
         export: { scope: 'selected', fileName: 'selected.csv' }, upload: { label: '上传文件', accept: '.csv' },
-        columns: [{ key: 'id', title: '编号' }, { key: 'phone', title: '手机号', format: 'phone' }, { key: 'tags', title: '标签', format: 'expandable-list' }],
-        rows: [{ id: 'A1', phone: '13812345678', tags: ['一', '二', '三'], status: '待处理' }],
+        columns: [{ key: 'id', title: '编号' }, { key: 'phone', title: '手机号', format: 'phone' }, { key: 'tags', title: '标签', format: 'expandable-list', width: 180 }, { key: 'description', title: '商品说明', format: 'text' }],
+        rows: [{ id: 'A1', phone: '13812345678', tags: ['一', '二', '三'], description: '这是一段需要完整查看的商品说明文字', status: '待处理' }],
       },
     },
   };
@@ -268,7 +278,19 @@ test('spec supports selection, batch tools, async options and cell presentation'
   const table = region.props.children[1];
   assert.equal(table.props.rowSelection.selectedRowKeys.length, 0);
   assert.equal(table.props.columns.find(column => column.key === 'phone').render('13812345678', spec.list.table.rows[0]), '138****5678');
-  assert.equal(table.props.columns.find(column => column.key === 'tags').render(spec.list.table.rows[0].tags, spec.list.table.rows[0]).type, 'details');
+  const tagsColumn = table.props.columns.find(column => column.key === 'tags');
+  const tagsCell = tagsColumn.render(spec.list.table.rows[0].tags, spec.list.table.rows[0]);
+  assert.equal(tagsColumn.width, 180);
+  assert.equal(tagsColumn.ellipsis, true);
+  assert.equal(tagsCell.type, actual.Tooltip);
+  assert.equal(tagsCell.props.title, '一、二、三');
+  assert.equal(tagsCell.props.children.props.className, 'ops-spec-ellipsis-cell');
+  const descriptionColumn = table.props.columns.find(column => column.key === 'description');
+  const descriptionCell = descriptionColumn.render(spec.list.table.rows[0].description, spec.list.table.rows[0]);
+  assert.equal(descriptionColumn.width, 260);
+  assert.equal(descriptionColumn.ellipsis, true);
+  assert.equal(descriptionCell.type, actual.Tooltip);
+  assert.equal(descriptionCell.props.title, spec.list.table.rows[0].description);
   table.props.rowSelection.onChange(['A1']);
   region = render()[2];
   const toolbar = region.props.children[0];

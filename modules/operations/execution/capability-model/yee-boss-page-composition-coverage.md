@@ -35,7 +35,7 @@
 | YEE-CMP-11 | 自定义画布/复杂组合 | Canvas、拖拽、复杂联动 | React | custom 页面族和组合规则 | **规则指导** | 需要额外依赖时单独登记，不用列表结构伪装 |
 | YEE-CMP-12 | 批量操作/导出 | Table、Dropdown、Checkbox、Download | `ops-page-spec` / React | Runtime batch/export 能力、列表规则 | **已覆盖** | 预览使用本地 Mock，不代表真实后端权限和文件服务 |
 | YEE-CMP-13 | 文件上传/导入 | `YeeFileUpload` | `ops-page-spec` / React | 本地文件选择、文件传输规则 | **部分覆盖** | 支持预览生命周期；真实上传地址、鉴权和服务协议由宿主接入 |
-| YEE-CMP-14 | 长文本省略/展开 | `YeeEllipsisText` | Page Spec / React | `title`、`details/summary`、单元格展示规则 | **部分覆盖** | 语义可访问；未复现上游组件的全部 props/slots |
+| YEE-CMP-14 | 长文本省略/全文提示 | `Tooltip` + 文本省略 | Page Spec / React | `title`、Tooltip 和单元格展示规则；说明类字段不使用展开箭头 | **部分覆盖** | 规格 Runtime 统一说明类列的省略和悬停全文提示；未复现上游组件的全部 props/slots |
 | YEE-CMP-15 | VXE 高级 Grid | 可编辑单元格、树表、虚拟滚动、VXE API | 暂无稳定模式 | 当前只保留能力缺口记录 | **暂不覆盖** | 不能因为使用 `Table` 就宣称等同于 VXE Grid |
 | YEE-CMP-16 | 登录/权限/菜单接口/KeepAlive | 宿主应用能力 | 不进入独立 HTML | `boss-standalone-app` 仅作 Shell 参考 | **框架边界** | 页面只表达可见菜单、页签和状态，不虚构鉴权实现 |
 
